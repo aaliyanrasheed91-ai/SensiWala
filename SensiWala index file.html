@@ -1,0 +1,2399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="google-site-verification" content="hth9CLEcWsmR0cc1ZULzbBVfTwi_nY8taqyRI_I2ru8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#000000" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="SensiWala" />
+<meta property="og:title" content="SensiWala — Find your perfect sensi" />
+<meta property="og:description" content="Free gaming tools for mobile players: Free Fire sensitivity for 1,500+ phones and 49 guns, HUD layouts, stylish names, challenges, an aim trainer and a reaction &amp; CPS test. No downloads, no sign-up." />
+<meta property="og:url" content="https://sensiwala.vercel.app/" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="data:," />
+<title>SensiWala — Find your perfect sensi</title>
+<meta name="description" content="SensiWala — free gaming tools for mobile players: Free Fire headshot sensitivity finder for 1,500+ phones, gun-wise sensitivity for M1887, MP40, AWM and more, HUD layouts, stylish names, challenges, an aim trainer and a reaction & CPS test." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme:light;
+    --bg:#fafafa; --bg2:#f3f3f3; --card:#ffffff; --card2:#ececec;
+    --line:#e2e2e2; --line-strong:#161616; --text:#0a0a0a; --muted:#555555;
+    --ink:#000000; --ink-soft:#262626; --on-ink:#ffffff;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(0,0,0,.05), 0 16px 40px rgba(0,0,0,.07);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.06), 0 4px 14px rgba(0,0,0,.05);
+    --ease:cubic-bezier(.2,.8,.25,1);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  ::selection{background:var(--ink); color:var(--on-ink)}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px; line-height:1.6;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  h1,h2,h3,.display{font-family:"Chakra Petch","Barlow",sans-serif; line-height:1.12; letter-spacing:-.015em; margin:0}
+  :focus-visible{outline:2px solid var(--ink); outline-offset:2px; border-radius:4px}
+  a{color:inherit}
+  button,select,input,textarea{font:inherit; color:inherit}
+  button{cursor:pointer}
+  .wrap{max-width:1140px; margin:0 auto; padding:0 20px}
+  @media (max-width:560px){ .wrap{padding:0 16px} }
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:color-mix(in srgb, #ffffff 92%, transparent);
+    backdrop-filter:blur(14px) saturate(1.4); -webkit-backdrop-filter:blur(14px) saturate(1.4);
+    border-bottom:1px solid var(--line);
+    box-shadow:0 1px 12px rgba(0,0,0,.04);
+  }
+  .nav-in{display:flex; align-items:center; gap:16px; min-height:64px}
+  .brand{display:flex; align-items:center; gap:9px; text-decoration:none; font-family:"Chakra Petch",sans-serif; font-weight:700; font-size:1.25rem; letter-spacing:.02em; padding:8px 0}
+  .brand .cross{width:28px;height:28px;flex:none}
+  .brand em{font-style:normal; background:var(--ink); color:var(--on-ink); padding:1px 7px; border-radius:7px}
+  .nav-links{margin-left:auto; display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end}
+  .nav-links a{
+    text-decoration:none; font-weight:600; font-size:.94rem; color:var(--muted);
+    padding:9px 12px; border-radius:9px; min-height:40px; display:inline-flex; align-items:center;
+    transition:color .15s ease, background .15s ease;
+  }
+  .nav-links a:hover{color:var(--text); background:var(--card2)}
+  @media (max-width:640px){
+    .nav-in{gap:6px; flex-wrap:wrap; padding-top:4px; padding-bottom:4px}
+    .nav-links{flex-wrap:wrap; gap:0}
+    .nav-links a{padding:8px 6px; font-size:.8rem; min-height:36px}
+    .brand{font-size:1.02rem; gap:6px}
+    .brand .cross{width:23px;height:23px}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; overflow:hidden; background:#ffffff;
+    background-image:
+      linear-gradient(rgba(0,0,0,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,.045) 1px, transparent 1px);
+    background-size:44px 44px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:48px; padding-top:64px; padding-bottom:52px; align-items:center}
+  @media (max-width:860px){ .hero-grid{grid-template-columns:1fr; padding-top:40px; padding-bottom:36px; gap:30px} }
+  .hero h1{font-size:clamp(2.45rem,6vw,3.85rem); font-weight:700; letter-spacing:-.02em; line-height:1.06}
+  .hero h1 .hl{background:var(--ink); color:var(--on-ink); padding:0 .14em; border-radius:10px; box-decoration-break:clone; -webkit-box-decoration-break:clone}
+  .hero p.lead{color:var(--muted); font-size:1.16rem; line-height:1.65; margin:18px 0 26px; max-width:33rem}
+  .cta-row{display:flex; gap:12px; flex-wrap:wrap}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    min-height:48px; padding:12px 22px; border-radius:11px; border:1px solid transparent;
+    font-weight:700; font-size:1rem; text-decoration:none;
+    transition:transform .15s var(--ease), background .15s ease, border-color .15s ease, box-shadow .15s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--ink); color:var(--on-ink); box-shadow:var(--shadow-sm)}
+  .btn-primary:hover{background:var(--ink-soft); transform:translateY(-1px); box-shadow:var(--shadow)}
+  .btn-ghost{background:var(--card); border-color:#cfcfcf; color:var(--text); box-shadow:var(--shadow-sm)}
+  .btn-ghost:hover{border-color:var(--ink); background:var(--bg2); transform:translateY(-1px)}
+  .hero-stats{
+    display:grid; grid-template-columns:repeat(4,auto); justify-content:space-between; gap:18px;
+    margin-top:34px; padding-top:22px; border-top:1px solid var(--line); max-width:34rem;
+  }
+  .hero-stats .stat b{
+    display:block; font-family:"Chakra Petch",sans-serif; font-weight:700;
+    font-size:1.55rem; line-height:1.1; letter-spacing:-.01em; color:var(--ink);
+  }
+  .hero-stats .stat span{display:block; margin-top:2px; font-size:.86rem; font-weight:600; color:var(--muted); line-height:1.35}
+  @media (max-width:560px){
+    .hero-stats{grid-template-columns:repeat(2,1fr); gap:16px 20px; margin-top:28px}
+    .hero-stats .stat b{font-size:1.4rem}
+  }
+  .tool-shortcuts{
+    display:flex; align-items:center; gap:10px 14px; flex-wrap:wrap;
+    padding-top:18px; padding-bottom:22px; border-top:1px solid var(--line);
+  }
+  .tool-shortcuts .ts-label{font-weight:700; font-size:.92rem; color:var(--text); white-space:nowrap}
+  .tool-shortcuts a{
+    display:inline-flex; align-items:center; gap:8px; min-height:42px; padding:8px 14px 8px 9px;
+    border:1px solid var(--line); border-radius:999px; background:var(--card);
+    text-decoration:none; font-weight:600; font-size:.92rem; color:var(--text);
+    box-shadow:var(--shadow-sm);
+    transition:border-color .15s ease, transform .15s var(--ease), box-shadow .15s ease;
+  }
+  .tool-shortcuts a:hover{border-color:var(--ink); transform:translateY(-1px); box-shadow:var(--shadow)}
+  .tool-shortcuts .t-num{
+    font-family:"Chakra Petch",sans-serif; font-size:.74rem; font-weight:700;
+    background:var(--ink); color:var(--on-ink); border-radius:6px; padding:3px 6px;
+  }
+
+  /* sensi demo pad */
+  .demo{
+    background:var(--card); border:1px solid var(--line-strong); border-radius:var(--radius);
+    padding:22px; box-shadow:var(--shadow);
+  }
+  .demo-head{display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:12px}
+  .demo-head h3{font-size:1.05rem}
+  .demo-head span{color:var(--muted); font-size:.86rem; font-weight:600}
+  .pad{
+    position:relative; height:210px; border-radius:14px; overflow:hidden; touch-action:none;
+    background:
+      linear-gradient(color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px),
+      var(--bg2);
+    background-size:34px 34px; border:1px solid var(--line); cursor:crosshair;
+  }
+  .pad .hint{
+    position:absolute; inset:auto 0 10px 0; text-align:center; color:var(--muted);
+    font-size:.84rem; font-weight:600; pointer-events:none;
+  }
+  .crosshair{position:absolute; width:44px; height:44px; margin:-22px 0 0 -22px; pointer-events:none; will-change:transform}
+  .crosshair svg{width:100%;height:100%}
+  .demo-slider{display:flex; align-items:center; gap:14px; margin-top:16px}
+  .demo-slider label{font-weight:700; font-size:.92rem; white-space:nowrap}
+  .demo-slider output{font-family:"Chakra Petch",sans-serif; font-weight:700; color:var(--ink); min-width:2.2em; text-align:right}
+  input[type="range"]{flex:1; min-height:40px; accent-color:var(--ink); width:100%}
+
+  /* ---------- ad slot ---------- */
+  .ad-slot{
+    margin:30px auto 4px; max-width:1140px; padding:0 20px;
+  }
+  @media (max-width:560px){ .ad-slot{padding:0 16px} }
+  .ad-in{
+    border:1px dashed #d5d5d5; border-radius:14px; padding:16px;
+    text-align:center; color:var(--muted); background:color-mix(in srgb, var(--card) 55%, transparent);
+  }
+  .ad-in .ad-tag{font-family:"Chakra Petch",sans-serif; font-size:.72rem; letter-spacing:.22em; font-weight:700; color:var(--muted)}
+  .ad-in p{margin:4px 0 0; font-size:.95rem}
+
+  /* ---------- tools ---------- */
+  section.tool{padding:58px 0 10px; scroll-margin-top:84px}
+  @media (max-width:640px){ section.tool{padding:44px 0 6px} }
+  .tool-head{display:flex; align-items:flex-start; gap:16px; margin-bottom:24px}
+  .tool-num{
+    font-family:"Chakra Petch",sans-serif; font-weight:700; font-size:.95rem; color:var(--on-ink);
+    background:var(--ink); border-radius:9px; min-width:42px; height:42px; margin-top:2px;
+    display:flex; align-items:center; justify-content:center; flex:none;
+  }
+  .tool-head h2{font-size:clamp(1.5rem,4vw,2rem)}
+  .tool-head p{margin:7px 0 0; color:var(--muted); max-width:42rem; line-height:1.65; font-size:1.02rem}
+  .panel{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:28px; box-shadow:var(--shadow);
+  }
+  @media (max-width:560px){ .panel{padding:20px 18px} }
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:28px}
+  @media (max-width:820px){ .grid-2{grid-template-columns:1fr; gap:22px} }
+  .field{margin-bottom:20px}
+  .field > label{display:block; font-weight:700; margin-bottom:9px; font-size:.95rem; letter-spacing:.01em}
+  select, input[type="text"], textarea{
+    width:100%; min-height:48px; padding:11px 14px; border-radius:11px;
+    background:var(--card); border:1px solid #d4d4d4; font-size:1rem;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  textarea{min-height:110px; resize:vertical}
+  select:hover, input[type="text"]:hover, textarea:hover{border-color:#a8a8a8}
+  select:focus, input[type="text"]:focus, textarea:focus{outline:none; border-color:var(--ink); box-shadow:0 0 0 3px rgba(0,0,0,.12)}
+  .seg{display:flex; gap:8px; flex-wrap:wrap}
+  .seg button{
+    min-height:44px; padding:10px 16px; border-radius:999px; font-weight:700; font-size:.95rem;
+    background:var(--card); border:1px solid #d4d4d4; color:var(--muted);
+    transition:background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .seg button:hover{border-color:var(--ink); color:var(--text)}
+  .seg button[aria-pressed="true"]{background:var(--ink); color:var(--on-ink); border-color:var(--ink)}
+  .btn-block{width:100%}
+  .note{color:var(--muted); font-size:.9rem; margin-top:12px}
+
+  /* phone picker */
+  .phone-btn{
+    width:100%; min-height:64px; display:flex; align-items:center; gap:12px; text-align:left;
+    padding:12px 16px; border-radius:11px; background:var(--card); border:1px solid #d4d4d4; color:var(--text);
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .phone-btn:hover{border-color:var(--ink); box-shadow:var(--shadow-sm)}
+  .phone-btn:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
+  .phone-btn .p-main{flex:1; min-width:0}
+  .phone-btn .p-name{display:block; font-weight:700; font-size:1.05rem; overflow-wrap:anywhere}
+  .phone-btn .p-meta{display:block; color:var(--muted); font-size:.88rem; font-weight:600; margin-top:1px}
+  .phone-btn .p-change{
+    flex:none; font-weight:700; font-size:.9rem; color:var(--on-ink); background:var(--ink);
+    border-radius:999px; padding:8px 14px; white-space:nowrap;
+  }
+  @media (max-width:560px){
+    .phone-btn{flex-direction:column; align-items:stretch; gap:10px}
+    .phone-btn .p-change{align-self:flex-start}
+  }
+  .sensi-for{font-weight:600; color:var(--muted); margin-bottom:8px}
+  .sensi-for b{color:var(--text)}
+  dialog.phone-dialog{
+    border:1px solid var(--line); background:var(--card); color:var(--text);
+    border-radius:20px; padding:0; width:min(680px, calc(100vw - 24px));
+    max-height:min(88dvh, 860px); box-shadow:var(--shadow);
+  }
+  dialog.phone-dialog::backdrop{background:rgba(0,0,0,.62); backdrop-filter:blur(3px)}
+  dialog.phone-dialog[open]{display:flex; flex-direction:column}
+  .pd-head{flex:none; padding:20px 20px 14px; border-bottom:1px solid var(--line)}
+  .pd-head-row{display:flex; align-items:flex-start; gap:12px}
+  .pd-head h3{font-size:1.35rem; flex:1}
+  .pd-head p{margin:4px 0 0; color:var(--muted); font-size:.94rem}
+  .pd-close{
+    flex:none; width:44px; height:44px; border-radius:12px; font-size:1.25rem; line-height:1;
+    background:var(--bg2); border:1px solid var(--line); color:var(--text);
+  }
+  .pd-tools{display:grid; grid-template-columns:1fr 190px; gap:10px; margin-top:16px}
+  @media (max-width:560px){ .pd-tools{grid-template-columns:1fr} }
+  .pd-popular{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
+  .pd-popular button{
+    min-height:40px; padding:8px 13px; border-radius:999px; font-weight:700; font-size:.88rem;
+    background:var(--bg2); border:1px solid var(--line); color:var(--muted);
+  }
+  .pd-popular button:hover{color:var(--text); border-color:var(--ink)}
+  .pd-list{flex:1 1 auto; min-height:140px; overflow-y:auto; padding:8px 12px 16px; overscroll-behavior:contain}
+  .pd-brand{
+    position:sticky; top:0; z-index:1; padding:14px 8px 7px; margin:0;
+    font-family:"Chakra Petch",sans-serif; font-size:.92rem; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--ink); background:var(--card);
+  }
+  .pd-item{
+    width:100%; display:flex; align-items:center; gap:10px; text-align:left;
+    min-height:52px; padding:10px 12px; border:0; border-bottom:1px solid var(--line);
+    background:transparent; color:var(--text); border-radius:10px;
+  }
+  .pd-item:hover{background:var(--card2)}
+  .pd-item[aria-current="true"]{background:color-mix(in srgb, var(--ink) 16%, var(--card))}
+  .pd-item .pd-name{flex:1; font-weight:600; overflow-wrap:anywhere}
+  .pd-item .pd-tier{
+    flex:none; font-size:.78rem; font-weight:700; color:var(--muted);
+    border:1px solid var(--line); border-radius:999px; padding:3px 9px;
+  }
+  .pd-item .pd-check{flex:none; color:var(--ink); font-weight:700; width:1em; text-align:center}
+  .pd-foot{flex:none; padding:12px 20px calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); border-top:1px solid var(--line); color:var(--muted); font-size:.9rem; font-weight:600}
+  .pd-empty{padding:34px 18px; text-align:center; color:var(--muted)}
+
+  /* sensi result */
+  .sensi-row{display:grid; grid-template-columns:104px 1fr 44px; align-items:center; gap:12px; padding:9px 0; border-bottom:1px solid var(--line)}
+  .sensi-row:last-of-type{border-bottom:none}
+  .sensi-row .name{font-weight:600; font-size:.95rem}
+  .bar{height:10px; border-radius:99px; background:var(--bg2); border:1px solid var(--line); overflow:hidden}
+  .bar i{display:block; height:100%; width:0; border-radius:99px; background:linear-gradient(90deg, #8a8a8a, var(--ink)); transition:width .55s cubic-bezier(.2,.8,.25,1)}
+  .sensi-row .val{font-family:"Chakra Petch",sans-serif; font-weight:700; text-align:right; font-size:1.05rem}
+  .extra-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px}
+  .extra{background:var(--bg2); border:1px solid var(--line); border-radius:14px; padding:14px}
+  .extra .k{color:var(--muted); font-size:.84rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em}
+  .extra .v{font-family:"Chakra Petch",sans-serif; font-weight:700; font-size:1.35rem; margin-top:2px}
+  .result-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
+  .result-actions .btn{flex:1; min-width:150px}
+
+  /* name generator */
+  .name-list{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:6px}
+  @media (max-width:640px){ .name-list{grid-template-columns:1fr} }
+  .name-item{
+    display:flex; align-items:center; gap:10px; background:var(--bg2);
+    border:1px solid var(--line); border-radius:12px; padding:8px 8px 8px 16px; min-height:56px;
+  }
+  .name-item .txt{flex:1; font-weight:600; overflow-wrap:anywhere}
+  .copy-btn{
+    min-height:40px; min-width:64px; padding:8px 14px; border-radius:9px; font-weight:700; font-size:.9rem;
+    background:var(--card2); border:1px solid var(--line); color:var(--text); flex:none;
+    transition:background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .copy-btn:hover{border-color:var(--ink); background:var(--ink); color:var(--on-ink)}
+  .empty{color:var(--muted); border:1.5px dashed var(--line); border-radius:14px; padding:26px 18px; text-align:center}
+
+
+  /* challenge */
+  .challenge-card{
+    background:var(--ink); color:var(--on-ink);
+    border:1.5px solid var(--ink); border-radius:16px; padding:26px 22px; margin-top:18px; text-align:center;
+  }
+  .challenge-card .stars{color:var(--on-ink); font-size:1.15rem; letter-spacing:.3em}
+  .challenge-card .text{font-family:"Chakra Petch",sans-serif; font-weight:600; font-size:clamp(1.2rem,3.6vw,1.55rem); margin:10px auto 6px; max-width:36rem; min-height:2.4em; display:flex; align-items:center; justify-content:center}
+  .challenge-card .meta{color:#c9c9c9; font-weight:600; font-size:.92rem}
+
+
+  .btn-wa{background:var(--ink); color:var(--on-ink)}
+  .btn-wa:hover{background:var(--ink-soft)}
+  .result-actions a.btn{text-align:center}
+  .hud-phone{
+    position:relative; aspect-ratio:16/9; border-radius:18px; overflow:hidden;
+    background:#000; border:2px solid var(--ink);
+    background-image:
+      linear-gradient(rgba(255,255,255,.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.09) 1px, transparent 1px);
+    background-size:44px 44px;
+  }
+  .hud-phone::before{content:""; position:absolute; left:0; right:0; top:52%; height:1px; background:rgba(255,255,255,.28)}
+  .hud-phone .hud-cross{position:absolute; left:50%; top:50%; width:34px; height:34px; transform:translate(-50%,-50%); opacity:.9; pointer-events:none}
+  .hud-btn{
+    position:absolute; transform:translate(-50%,-50%); border-radius:50%;
+    border:1.5px solid #fff; background:rgba(255,255,255,.14); color:#fff;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    font-family:"Chakra Petch",sans-serif; font-weight:700; letter-spacing:.02em;
+    font-size:clamp(.46rem,1.5vw,.72rem); line-height:1.05; padding:1px; letter-spacing:0; pointer-events:none;
+  }
+  .hud-btn.fire{background:#fff; color:#000; border-color:#fff}
+  .hud-btn.joy{background:transparent; border-style:dashed}
+  .hud-btn.joy::after{content:""; width:38%; height:38%; border-radius:50%; background:rgba(255,255,255,.75)}
+  .hud-caption{color:var(--muted); font-size:.9rem; margin-top:10px; font-weight:600}
+  .hud-specs{list-style:none; margin:0; padding:0}
+  .hud-specs li{display:flex; justify-content:space-between; gap:14px; padding:8px 0; border-bottom:1px solid var(--line); font-size:.96rem}
+  .hud-specs li:last-child{border-bottom:none}
+  .hud-specs b{font-family:"Chakra Petch",sans-serif; white-space:nowrap}
+  .hud-roles{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
+  .hud-tip{background:var(--bg2); border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-top:16px}
+  .hud-tip b{display:block; margin-bottom:2px}
+  .test-pad{
+    width:100%; min-height:190px; border-radius:16px; border:2px solid var(--ink);
+    background:var(--bg2); color:var(--text); padding:22px 18px; text-align:center;
+    font-family:"Chakra Petch",sans-serif; user-select:none; -webkit-user-select:none; touch-action:manipulation;
+  }
+  .test-pad .big{display:block; font-size:clamp(1.5rem,5vw,2.1rem); font-weight:700; line-height:1.15}
+  .test-pad .small{display:block; margin-top:8px; font-family:"Barlow",sans-serif; font-weight:600; color:var(--muted); font-size:.95rem}
+  .test-pad.waiting{background:var(--ink); color:var(--on-ink)}
+  .test-pad.waiting .small{color:#c9c9c9}
+  .test-pad.ready{background:var(--card); color:var(--text); box-shadow:inset 0 0 0 4px var(--ink)}
+  .test-pad.done{background:var(--ink); color:var(--on-ink)}
+  .test-pad.done .small{color:#c9c9c9}
+  .test-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:14px}
+  .test-stats .extra{text-align:center}
+  .test-stats .v{font-size:1.2rem}
+  .cps-bar{height:10px; border-radius:99px; background:var(--bg2); border:1px solid var(--line); overflow:hidden; margin-top:14px}
+  .cps-bar i{display:block; height:100%; width:100%; background:var(--ink)}
+  .faq-list{display:grid; gap:10px}
+  .faq-list details{border:1px solid var(--line); border-radius:14px; background:var(--card); overflow:hidden; box-shadow:var(--shadow-sm)}
+  .faq-list summary{cursor:pointer; font-weight:700; font-size:1.02rem; padding:17px 20px; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:14px; min-height:54px; transition:background .15s ease}
+  .faq-list summary:hover{background:var(--bg2)}
+  .faq-list summary::-webkit-details-marker{display:none}
+  .faq-list summary::after{content:"+"; font-family:"Chakra Petch",sans-serif; font-size:1.4rem; line-height:1; flex:none}
+  .faq-list details[open] summary::after{content:"–"}
+  .faq-list details p{margin:0; padding:0 20px 20px; color:var(--muted); max-width:52rem; line-height:1.65}
+  .faq-list details p b{color:var(--text)}
+  .info-grid{display:grid; grid-template-columns:1fr 1fr 1fr; gap:22px}
+  @media (max-width:900px){ .info-grid{grid-template-columns:1fr} }
+  .info-card{border:1px solid var(--line); border-radius:var(--radius); padding:26px; background:var(--card); scroll-margin-top:90px; box-shadow:var(--shadow-sm)}
+  .info-card h3{font-size:1.2rem; margin-bottom:10px}
+  .info-card p{color:var(--muted); margin:0 0 12px; font-size:.97rem; line-height:1.65}
+  .info-card p:last-child{margin-bottom:0}
+  .info-card b{color:var(--text)}
+  .foot-grid{display:grid; grid-template-columns:1.6fr 1fr 1fr; gap:36px}
+  @media (max-width:760px){ .foot-grid{grid-template-columns:1fr 1fr; gap:28px 20px} .foot-brand{grid-column:1/-1} }
+  .foot-brand p{margin:12px 0 0; max-width:24rem; line-height:1.65}
+  .foot-col h3{color:#ffffff; font-size:.95rem; margin-bottom:12px}
+  .foot-col ul{list-style:none; margin:0; padding:0; display:grid; gap:2px}
+  .foot-col a{
+    color:#c9c9c9; font-weight:600; text-decoration:none; font-size:.95rem;
+    padding:6px 8px; margin-left:-8px; border-radius:8px; min-height:36px;
+    display:inline-flex; align-items:center; transition:color .15s ease, background .15s ease;
+  }
+  .foot-col a:hover{color:#ffffff; background:#262626}
+  .foot-bottom{
+    display:flex; justify-content:space-between; gap:10px 28px; flex-wrap:wrap;
+    margin-top:36px; padding-top:20px; border-top:1px solid #2b2b2b;
+  }
+  footer .foot-small{margin:0; color:#9a9a9a; font-size:.86rem; line-height:1.6}
+
+  /* ---------- gun sensitivity ---------- */
+  .gun-search{margin-bottom:12px}
+  .gun-list{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(124px,1fr)); gap:8px;
+    max-height:318px; overflow-y:auto; overscroll-behavior:contain;
+    border:1px solid var(--line); border-radius:14px; padding:10px; background:var(--bg2);
+  }
+  @media (max-width:560px){ .gun-list{grid-template-columns:repeat(2,1fr); max-height:290px} }
+  .gun-item{
+    min-height:56px; padding:9px 11px; border-radius:11px; text-align:left;
+    background:var(--card); border:1px solid var(--line); color:var(--text);
+    transition:background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .gun-item:hover{border-color:var(--ink)}
+  .gun-item[aria-pressed="true"]{background:var(--ink); color:var(--on-ink); border-color:var(--ink)}
+  .gun-item .g-name{display:block; font-weight:700; font-family:"Chakra Petch",sans-serif; font-size:.98rem; line-height:1.2; overflow-wrap:anywhere}
+  .gun-item .g-cat{display:block; font-size:.78rem; font-weight:600; color:var(--muted); margin-top:2px}
+  .gun-item[aria-pressed="true"] .g-cat{color:#c9c9c9}
+  .gun-empty{grid-column:1/-1; text-align:center; color:var(--muted); padding:26px 14px; font-weight:600}
+  .gun-count{color:var(--muted); font-size:.9rem; font-weight:600; margin-top:10px}
+  .gun-head{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:4px}
+  .gun-head h3{font-size:1.55rem}
+  .gun-tag{font-size:.8rem; font-weight:700; border:1.5px solid var(--ink); border-radius:999px; padding:3px 11px}
+  .gun-use{color:var(--muted); margin:0 0 10px; font-size:.96rem}
+  #gunResult{scroll-margin-top:84px}
+
+  /* ---------- aim trainer ---------- */
+  .aim-arena{
+    position:relative; height:350px; border-radius:18px; overflow:hidden;
+    background:#000; border:2px solid var(--ink); touch-action:none;
+    user-select:none; -webkit-user-select:none; cursor:crosshair;
+    background-image:
+      linear-gradient(rgba(255,255,255,.10) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.10) 1px, transparent 1px);
+    background-size:42px 42px;
+  }
+  @media (max-width:560px){ .aim-arena{height:310px} }
+  .aim-target{
+    position:absolute; border-radius:50%; border:3px solid #fff; padding:0; cursor:pointer;
+    background:radial-gradient(circle, #000 0 18%, #fff 19% 38%, #000 39% 58%, #fff 59% 78%, #000 79% 100%);
+    box-shadow:0 0 0 2px #000, 0 6px 18px rgba(0,0,0,.55);
+    transform:translate(-50%,-50%);
+  }
+  .aim-target:active{transform:translate(-50%,-50%) scale(.9)}
+  @keyframes aim-pop{from{transform:translate(-50%,-50%) scale(.55)}to{transform:translate(-50%,-50%) scale(1)}}
+  .aim-target.pop{animation:aim-pop .14s ease-out}
+  .aim-miss{
+    position:absolute; width:26px; height:26px; border:2px solid rgba(255,255,255,.75);
+    border-radius:50%; transform:translate(-50%,-50%); pointer-events:none;
+  }
+  .aim-overlay{
+    position:absolute; inset:0; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; gap:8px; text-align:center; padding:22px; color:#fff;
+    background:rgba(0,0,0,.55);
+  }
+  .aim-overlay[hidden]{display:none}
+  .aim-overlay .big{font-family:"Chakra Petch",sans-serif; font-weight:700; font-size:clamp(1.6rem,5vw,2.3rem); line-height:1.15}
+  .aim-overlay .small{color:#d6d6d6; font-weight:600; max-width:26rem}
+  .aim-overlay .btn{margin-top:10px; background:#fff; color:#000; border-color:#fff; min-width:210px}
+  .aim-overlay .btn:hover{background:#e6e6e6}
+  .aim-hud{display:flex; align-items:center; gap:14px; margin-top:14px}
+  .aim-time{font-family:"Chakra Petch",sans-serif; font-weight:700; font-size:1.25rem; min-width:3.4em}
+  .aim-bar{flex:1; height:12px; border-radius:99px; background:var(--bg2); border:1px solid var(--line); overflow:hidden}
+  .aim-bar i{display:block; height:100%; width:100%; background:var(--ink)}
+  .aim-stats{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:14px}
+  @media (max-width:560px){ .aim-stats{grid-template-columns:repeat(2,1fr)} }
+  .aim-stats .extra{text-align:center}
+  .aim-stats .v{font-size:1.25rem}
+
+  /* ---------- teleport quick-jump ---------- */
+  body{padding-bottom:calc(94px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
+  .teleport{
+    position:fixed; right:16px; z-index:80;
+    bottom:calc(16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  .teleport-btn{
+    display:inline-flex; align-items:center; gap:8px; min-height:52px; padding:13px 20px;
+    border-radius:999px; background:var(--ink); color:var(--on-ink); border:2px solid var(--ink);
+    font-family:"Chakra Petch",sans-serif; font-weight:700; font-size:1rem;
+    box-shadow:0 10px 28px rgba(0,0,0,.28);
+  }
+  .teleport-btn:hover{background:var(--ink-soft)}
+  .teleport-btn svg{width:20px; height:20px; flex:none}
+  .teleport-panel{
+    position:absolute; right:0; bottom:calc(100% + 10px);
+    width:min(330px, calc(100vw - 32px));
+    max-height:min(72dvh, 560px); overflow-y:auto; overscroll-behavior:contain;
+    background:var(--card); border:1px solid var(--line-strong); border-radius:18px;
+    box-shadow:var(--shadow); padding:14px;
+  }
+  .teleport-panel[hidden]{display:none}
+  .teleport-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px}
+  .teleport-head h3{font-size:1.1rem}
+  .teleport-close{
+    flex:none; width:40px; height:40px; border-radius:10px; font-size:1.2rem; line-height:1;
+    background:var(--bg2); border:1px solid var(--line); color:var(--text);
+  }
+  .teleport-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .teleport-grid a{
+    display:flex; align-items:center; gap:8px; min-height:52px; padding:9px 11px;
+    border:1px solid var(--line); border-radius:12px; background:var(--bg2);
+    text-decoration:none; font-weight:700; font-size:.92rem; line-height:1.2;
+  }
+  .teleport-grid a:hover{border-color:var(--ink)}
+  .teleport-grid a .t-num{
+    flex:none; font-family:"Chakra Petch",sans-serif; font-size:.78rem; font-weight:700;
+    background:var(--ink); color:var(--on-ink); border-radius:7px; padding:3px 6px;
+  }
+  .teleport-grid a.active{background:var(--ink); color:var(--on-ink); border-color:var(--ink)}
+  .teleport-grid a.active .t-num{background:var(--on-ink); color:var(--ink)}
+  @media (max-width:640px){
+    .nav-links a.nav-extra{display:none}
+    .teleport{right:12px}
+    .teleport-btn{min-height:50px; padding:12px 17px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .aim-target.pop{animation:none}
+  }
+
+  footer{margin-top:72px; background:var(--ink); padding:48px 0 40px; color:#c9c9c9; font-size:.95rem}
+  footer .brand{font-size:1.2rem; color:var(--on-ink); padding:0}
+  footer .brand em{background:var(--on-ink); color:var(--ink)}
+  .toast{
+    position:fixed; left:50%; bottom:calc(86px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    transform:translate(-50%,80px); background:var(--ink); color:var(--on-ink);
+    font-weight:700; padding:13px 22px; border-radius:999px; box-shadow:var(--shadow);
+    transition:transform .3s cubic-bezier(.2,.9,.3,1.2); z-index:100; max-width:92vw; text-align:center;
+  }
+  .toast.show{transform:translate(-50%,0)}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .bar i,.toast,.btn,.nav-links a,.tool-shortcuts a,.seg button,.gun-item,.copy-btn,
+    .phone-btn,.faq-list summary,.foot-col a,select,input[type="text"],textarea{transition:none}
+    .btn-primary:hover,.btn-ghost:hover,.tool-shortcuts a:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="SensiWala home">
+      <svg class="cross" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" style="stroke:var(--ink)" stroke-width="3"/><path d="M20 2v10M20 28v10M2 20h10M28 20h10" style="stroke:var(--ink)" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="20" r="2.6" style="fill:var(--ink)"/></svg>
+      Sensi<em>Wala</em>
+    </a>
+    <div class="nav-links">
+      <a href="#sensi">Sensi</a>
+      <a href="#hud" class="nav-extra">HUD</a>
+      <a href="#names" class="nav-extra">Names</a>
+      <a href="#challenge" class="nav-extra">Challenges</a>
+      <a href="#guns">Guns</a>
+      <a href="#aim">Aim</a>
+      <a href="#test" class="nav-extra">Test</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Find your<br/>perfect <span class="hl">sensi.</span></h1>
+      <p class="lead">Free gaming tools for mobile players — headshot sensitivity settings, gun-wise settings, HUD layouts, stylish names, daily challenges, an aim trainer and a reaction test. No downloads, completely free.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#sensi">Get my sensitivity</a>
+        <a class="btn btn-ghost" href="#names">Make a stylish name</a>
+      </div>
+      <div class="hero-stats" aria-label="SensiWala at a glance">
+        <div class="stat"><b>7</b><span>free tools</span></div>
+        <div class="stat"><b>1,500+</b><span>phone models</span></div>
+        <div class="stat"><b>49</b><span>guns covered</span></div>
+        <div class="stat"><b>0</b><span>downloads or sign-up</span></div>
+      </div>
+    </div>
+    <div class="demo" aria-label="Sensitivity demo">
+      <div class="demo-head">
+        <h3>Feel the sensitivity</h3>
+        <span>Move your finger / mouse in the box</span>
+      </div>
+      <div class="pad" id="pad">
+        <div class="crosshair" id="crosshair" aria-hidden="true">
+          <svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="12" fill="none" style="stroke:var(--ink)" stroke-width="2.5"/><path d="M22 2v11M22 31v11M2 22h11M31 22h11" style="stroke:var(--ink)" stroke-width="2.5" stroke-linecap="round"/><circle cx="22" cy="22" r="2.4" fill="#000000" stroke="#ffffff" stroke-width="1.2"/></svg>
+        </div>
+        <div class="hint">The crosshair will follow you — use the slider to change its speed</div>
+      </div>
+      <div class="demo-slider">
+        <label for="demoSensi">Sensitivity</label>
+        <input type="range" id="demoSensi" min="10" max="200" value="110" />
+        <output id="demoSensiVal" for="demoSensi">110</output>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="tool-shortcuts" aria-label="Jump to a tool">
+      <span class="ts-label">Jump to a tool</span>
+      <a href="#sensi"><span class="t-num">01</span>Sensitivity</a>
+      <a href="#hud"><span class="t-num">02</span>HUD Layout</a>
+      <a href="#names"><span class="t-num">03</span>Names</a>
+      <a href="#challenge"><span class="t-num">04</span>Challenge</a>
+      <a href="#guns"><span class="t-num">05</span>Gun Sensitivity</a>
+      <a href="#aim"><span class="t-num">06</span>Aim Trainer</a>
+      <a href="#test"><span class="t-num">07</span>Reaction / CPS</a>
+    </div>
+  </div>
+</header>
+
+<div class="ad-slot" aria-hidden="true">
+  <div class="ad-in">
+    <div class="ad-tag">AD SPACE</div>
+    <p>Advertisement</p>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ============ 1. SENSITIVITY FINDER ============ -->
+  <section class="tool" id="sensi">
+    <div class="tool-head">
+      <div class="tool-num">01</div>
+      <div>
+        <h2>Free Fire Sensitivity Finder</h2>
+        <p>Pick your phone and play style to get headshot-friendly settings. Test them for 5 minutes in the training ground and adjust by ±5 — every hand is different.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="grid-2">
+        <div>
+          <div class="field">
+            <label id="phoneLabel">Your phone</label>
+            <button class="phone-btn" id="phoneBtn" type="button" aria-haspopup="dialog" aria-labelledby="phoneLabel phoneBtnName">
+              <span class="p-main">
+                <span class="p-name" id="phoneBtnName">Samsung Galaxy A26 5G</span>
+                <span class="p-meta" id="phoneBtnMeta">Mid-range phone</span>
+              </span>
+              <span class="p-change">Choose phone</span>
+            </button>
+            <p class="note" id="phoneCountNote" style="margin-top:8px">Tap “Choose phone” and search your exact model.</p>
+          </div>
+          <div class="field">
+            <label>Play style</label>
+            <div class="seg" id="styleSeg" role="group" aria-label="Play style">
+              <button type="button" data-style="headshot" aria-pressed="true">Headshot</button>
+              <button type="button" data-style="balanced" aria-pressed="false">Balanced</button>
+              <button type="button" data-style="rush" aria-pressed="false">Rusher</button>
+              <button type="button" data-style="sniper" aria-pressed="false">Sniper</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Finger setup</label>
+            <div class="seg" id="fingerSeg" role="group" aria-label="Finger setup">
+              <button type="button" data-finger="2" aria-pressed="true">2 finger</button>
+              <button type="button" data-finger="3" aria-pressed="false">3 finger</button>
+              <button type="button" data-finger="4" aria-pressed="false">4 finger claw</button>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block" id="findSensi" type="button">Build my settings</button>
+          <p class="note">Settings use the newer 0–200 sensitivity scale. Only change DPI if you know how to change it back.</p>
+        </div>
+        <div aria-live="polite">
+          <div id="sensiResult"></div>
+          <div class="result-actions">
+            <button class="btn btn-ghost" id="copySensi" type="button">Copy settings</button>
+            <button class="btn btn-ghost" id="varySensi" type="button">Another variation</button>
+            <a class="btn btn-wa" id="shareSensi" href="https://wa.me/?text=SensiWala" target="_blank" rel="noopener">Share on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ 2. HUD LAYOUT TOOL ============ -->
+  <section class="tool" id="hud">
+    <div class="tool-head">
+      <div class="tool-num">02</div>
+      <div>
+        <h2>Free Fire HUD Layout Tool</h2>
+        <p>Sensitivity alone won't fix your aim — your buttons matter too. Pick a finger setup to see where pro players place their fire, jump and crouch buttons, with exact sizes to copy into the game.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="field">
+        <label>Finger setup</label>
+        <div class="seg" id="hudSeg" role="group" aria-label="HUD finger setup">
+          <button type="button" data-hud="2" aria-pressed="true">2 finger</button>
+          <button type="button" data-hud="3" aria-pressed="false">3 finger</button>
+          <button type="button" data-hud="4" aria-pressed="false">4 finger claw</button>
+        </div>
+      </div>
+      <div class="grid-2" style="align-items:start">
+        <div>
+          <div class="hud-phone" id="hudPhone" role="img" aria-label="Visual HUD layout preview"></div>
+          <p class="hud-caption" id="hudCaption"></p>
+          <div class="hud-roles" id="hudRoles"></div>
+        </div>
+        <div aria-live="polite">
+          <h3 id="hudTitle" style="font-size:1.25rem; margin-bottom:6px"></h3>
+          <p id="hudDesc" style="margin:0 0 14px; color:var(--muted)"></p>
+          <ul class="hud-specs" id="hudSpecs"></ul>
+          <div class="hud-tip"><b>How to apply it</b><span id="hudTip"></span></div>
+          <div class="result-actions">
+            <button class="btn btn-ghost" id="copyHud" type="button">Copy layout</button>
+            <a class="btn btn-wa" id="shareHud" href="https://wa.me/?text=SensiWala" target="_blank" rel="noopener">Share on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. NAME GENERATOR ============ -->
+  <section class="tool" id="names">
+    <div class="tool-head">
+      <div class="tool-num">03</div>
+      <div>
+        <h2>Stylish Gaming Name Generator</h2>
+        <p>Type your name and choose a style to get ready-to-use stylish names for Free Fire, PUBG, or any game. Every result is a styled version of the name you typed — copy the one you like and paste it into the game.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="grid-2" style="grid-template-columns:1fr; gap:18px">
+        <div style="display:grid; gap:16px">
+          <div class="field" style="margin:0">
+            <label for="nameInput">Your name / nickname</label>
+            <input type="text" id="nameInput" placeholder="Type your name here" maxlength="16" autocomplete="off" />
+          </div>
+          <div class="field" style="margin:0">
+            <label>Style</label>
+            <div class="seg" id="nameStyleSeg" role="group" aria-label="Name style">
+              <button type="button" data-nstyle="pro" aria-pressed="true">Pro</button>
+              <button type="button" data-nstyle="dark" aria-pressed="false">Dark</button>
+              <button type="button" data-nstyle="attitude" aria-pressed="false">Attitude</button>
+              <button type="button" data-nstyle="royal" aria-pressed="false">Royal</button>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="genNames" type="button" style="justify-self:start; min-width:220px">Generate names</button>
+        </div>
+        <div id="nameResults" aria-live="polite">
+          <div class="empty">Type your name and tap <b>Generate names</b> — 12 stylish options will appear here.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-slot" style="padding:0" aria-hidden="true">
+    <div class="ad-in">
+      <div class="ad-tag">AD SPACE</div>
+      <p>Advertisement</p>
+    </div>
+  </div>
+
+
+  <!-- ============ 4. CHALLENGE GENERATOR ============ -->
+  <section class="tool" id="challenge">
+    <div class="tool-head">
+      <div class="tool-num">04</div>
+      <div>
+        <h2>Random Challenge Generator</h2>
+        <p>Bored of playing the same way every day? Take a challenge and send it to your friends — whoever completes it first wins.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="grid-2" style="gap:20px">
+        <div class="field" style="margin:0">
+          <label>Game</label>
+          <div class="seg" id="gameSeg" role="group" aria-label="Game">
+            <button type="button" data-game="ff" aria-pressed="true">Free Fire</button>
+            <button type="button" data-game="pubg" aria-pressed="false">PUBG / BGMI</button>
+            <button type="button" data-game="football" aria-pressed="false">Football game</button>
+            <button type="button" data-game="any" aria-pressed="false">Any game</button>
+          </div>
+        </div>
+        <div class="field" style="margin:0">
+          <label>Difficulty</label>
+          <div class="seg" id="diffSeg" role="group" aria-label="Difficulty">
+            <button type="button" data-diff="easy" aria-pressed="true">Easy</button>
+            <button type="button" data-diff="medium" aria-pressed="false">Medium</button>
+            <button type="button" data-diff="hard" aria-pressed="false">Hard</button>
+          </div>
+        </div>
+      </div>
+      <div class="challenge-card" aria-live="polite">
+        <div class="stars" id="chalStars">★☆☆</div>
+        <div class="text" id="chalText">Tap the button to get today's challenge</div>
+        <div class="meta" id="chalMeta">Free Fire · Easy</div>
+      </div>
+      <div class="result-actions">
+        <button class="btn btn-primary" id="genChallenge" type="button">Give me a new challenge</button>
+        <button class="btn btn-ghost" id="copyChallenge" type="button">Copy challenge</button>
+        <a class="btn btn-wa" id="shareChallenge" href="https://wa.me/?text=SensiWala" target="_blank" rel="noopener">Share on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ 5. GUN-WISE SENSITIVITY ============ -->
+  <section class="tool" id="guns">
+    <div class="tool-head">
+      <div class="tool-num">05</div>
+      <div>
+        <h2>Free Fire Gun Sensitivity</h2>
+        <p>Every gun drags differently — an M1887 one-tap needs very different settings from an AWM. Pick your gun to get sensitivity values, fire-button size and drag tips tuned for that weapon and your selected phone.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="grid-2" style="align-items:start">
+        <div>
+          <div class="field">
+            <label for="gunSearch">Search your gun</label>
+            <input type="text" id="gunSearch" class="gun-search" placeholder="Type a gun — e.g. M1887, MP40, AWM, Desert Eagle" autocomplete="off" />
+            <div class="seg" id="gunCatSeg" role="group" aria-label="Gun category">
+              <button type="button" data-gcat="all" aria-pressed="true">All guns</button>
+              <button type="button" data-gcat="shotgun" aria-pressed="false">Shotguns</button>
+              <button type="button" data-gcat="smg" aria-pressed="false">SMGs</button>
+              <button type="button" data-gcat="ar" aria-pressed="false">ARs</button>
+              <button type="button" data-gcat="sniper" aria-pressed="false">Snipers</button>
+              <button type="button" data-gcat="pistol" aria-pressed="false">Pistols</button>
+              <button type="button" data-gcat="lmg" aria-pressed="false">LMGs</button>
+              <button type="button" data-gcat="special" aria-pressed="false">Special</button>
+            </div>
+          </div>
+          <div class="gun-list" id="gunList" role="group" aria-label="Choose a gun"></div>
+          <p class="gun-count" id="gunCount" aria-live="polite"></p>
+          <div class="field" style="margin-top:16px">
+            <label>Play style</label>
+            <div class="seg" id="gunStyleSeg" role="group" aria-label="Gun play style">
+              <button type="button" data-gstyle="headshot" aria-pressed="true">Headshot</button>
+              <button type="button" data-gstyle="balanced" aria-pressed="false">Balanced</button>
+              <button type="button" data-gstyle="rush" aria-pressed="false">Rusher</button>
+              <button type="button" data-gstyle="control" aria-pressed="false">Control</button>
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label>Finger setup</label>
+            <div class="seg" id="gunFingerSeg" role="group" aria-label="Gun finger setup">
+              <button type="button" data-gfinger="2" aria-pressed="true">2 finger</button>
+              <button type="button" data-gfinger="3" aria-pressed="false">3 finger</button>
+              <button type="button" data-gfinger="4" aria-pressed="false">4 finger claw</button>
+            </div>
+          </div>
+        </div>
+        <div aria-live="polite">
+          <div id="gunResult"></div>
+          <div class="result-actions">
+            <button class="btn btn-ghost" id="copyGun" type="button">Copy settings</button>
+            <button class="btn btn-ghost" id="varyGun" type="button">Another variation</button>
+            <a class="btn btn-wa" id="shareGun" href="https://wa.me/?text=SensiWala" target="_blank" rel="noopener">Share on WhatsApp</a>
+          </div>
+          <p class="note">These are starting points for the newer 0–200 scale, adjusted for the phone you picked in the sensitivity finder above. Test in the training ground and adjust by ±5.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. AIM TRAINER ============ -->
+  <section class="tool" id="aim">
+    <div class="tool-head">
+      <div class="tool-num">06</div>
+      <div>
+        <h2>Aim Trainer</h2>
+        <p>Targets appear in the arena — tap them as fast as you can before they disappear. You have 30 seconds. Faster hits and longer streaks earn more points, and your best score is saved on this device.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="field">
+        <label>Difficulty</label>
+        <div class="seg" id="aimDiffSeg" role="group" aria-label="Aim trainer difficulty">
+          <button type="button" data-adiff="easy" aria-pressed="true">Easy — big targets</button>
+          <button type="button" data-adiff="normal" aria-pressed="false">Normal</button>
+          <button type="button" data-adiff="pro" aria-pressed="false">Pro — small &amp; fast</button>
+        </div>
+      </div>
+      <div class="aim-arena" id="aimArena" aria-label="Aim trainer arena">
+        <div class="aim-overlay" id="aimOverlay">
+          <div class="big" id="aimOverlayBig">Ready to aim?</div>
+          <div class="small" id="aimOverlaySmall">Tap every target before it vanishes. Misses break your streak and hurt your accuracy.</div>
+          <button class="btn" id="aimStart" type="button">Start 30-second round</button>
+        </div>
+      </div>
+      <div class="aim-hud">
+        <span class="aim-time" id="aimTime">30.0s</span>
+        <span class="aim-time" id="aimStreak" style="min-width:5.4em">Streak 0</span>
+        <div class="aim-bar" aria-hidden="true"><i id="aimBar"></i></div>
+      </div>
+      <div class="aim-stats">
+        <div class="extra"><div class="k">Score</div><div class="v" id="aimScore">0</div></div>
+        <div class="extra"><div class="k">Targets hit</div><div class="v" id="aimHits">0</div></div>
+        <div class="extra"><div class="k">Accuracy</div><div class="v" id="aimAccuracy">—</div></div>
+        <div class="extra"><div class="k">Best score</div><div class="v" id="aimBest">—</div></div>
+      </div>
+      <div class="result-actions">
+        <button class="btn btn-ghost" id="copyAim" type="button">Copy my score</button>
+        <a class="btn btn-wa" id="shareAim" href="https://wa.me/?text=SensiWala" target="_blank" rel="noopener">Share on WhatsApp</a>
+      </div>
+      <p class="note">Tip: keep your thumb near the centre of the arena between targets — most time is lost travelling, not tapping.</p>
+    </div>
+  </section>
+
+  <!-- ============ 7. REACTION & CPS TEST ============ -->
+  <section class="tool" id="test">
+    <div class="tool-head">
+      <div class="tool-num">07</div>
+      <div>
+        <h2>Reaction Time &amp; CPS Test</h2>
+        <p>How fast are your fingers, really? Test your reaction time, then see how many clicks per second (CPS) you can hit in 5 seconds. Challenge your friends to beat your score.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="grid-2" style="align-items:start">
+        <div>
+          <div class="field" style="margin-bottom:12px"><label>Reaction time</label></div>
+          <button class="test-pad" id="reactionPad" type="button">
+            <span class="big" id="reactionBig">Tap to start</span>
+            <span class="small" id="reactionSmall">Wait for the box to turn white, then tap as fast as you can.</span>
+          </button>
+          <div class="test-stats">
+            <div class="extra"><div class="k">Last</div><div class="v" id="reactionLast">—</div></div>
+            <div class="extra"><div class="k">Best</div><div class="v" id="reactionBest">—</div></div>
+            <div class="extra"><div class="k">Average</div><div class="v" id="reactionAvg">—</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="field" style="margin-bottom:12px"><label>Click speed — 5 seconds</label></div>
+          <button class="test-pad" id="cpsPad" type="button">
+            <span class="big" id="cpsBig">Tap to start</span>
+            <span class="small" id="cpsSmall">Your first tap starts the timer. Tap as many times as you can.</span>
+          </button>
+          <div class="cps-bar" aria-hidden="true"><i id="cpsBar"></i></div>
+          <div class="test-stats">
+            <div class="extra"><div class="k">Clicks</div><div class="v" id="cpsClicks">0</div></div>
+            <div class="extra"><div class="k">CPS</div><div class="v" id="cpsScore">—</div></div>
+            <div class="extra"><div class="k">Best CPS</div><div class="v" id="cpsBest">—</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="result-actions">
+        <button class="btn btn-ghost" id="copyTest" type="button">Copy my score</button>
+        <a class="btn btn-wa" id="shareTest" href="https://wa.me/?text=SensiWala" target="_blank" rel="noopener">Share on WhatsApp</a>
+        <button class="btn btn-ghost" id="resetTest" type="button">Reset scores</button>
+      </div>
+      <p class="note">Under 200 ms reaction time is pro level. Most players score 220–300 ms. For CPS, 6+ clicks per second is fast on a phone.</p>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="tool" id="faq">
+    <div class="tool-head">
+      <div class="tool-num">?</div>
+      <div>
+        <h2>Free Fire Sensitivity FAQ</h2>
+        <p>The questions every player asks about sensitivity, DPI and HUD layouts — answered simply.</p>
+      </div>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>What is the best Free Fire sensitivity for headshots?</summary>
+        <p>There is no single best setting for everyone, because your phone, screen size and fingers are different. As a starting point on the newer 0–200 scale, most headshot players use <b>General around 180–195, Red Dot 170–185 and 2x Scope 165–180</b>. Use the sensitivity finder above with your exact phone model, test it in the training ground for 5 minutes, then adjust by ±5 until your drag lands on the head.</p>
+      </details>
+      <details>
+        <summary>Why does my aim go over the enemy's head when I drag?</summary>
+        <p>Your General or Red Dot sensitivity is too high for your drag speed, or your fire button is too small so your thumb travels too far. Lower General by 5–10 points, or make the fire button bigger (around 50% for 2-finger players). Change only one thing at a time and test again — changing everything at once tells you nothing.</p>
+      </details>
+      <details>
+        <summary>Why does my aim stop at the chest and never reach the head?</summary>
+        <p>Your sensitivity is probably too low, so the crosshair doesn't travel far enough during your drag. Raise General and Red Dot by 5–10 points. Also check your drag technique: start the drag from the fire button and pull straight up in one smooth motion instead of tapping.</p>
+      </details>
+      <details>
+        <summary>What DPI should I use, and is changing DPI safe?</summary>
+        <p>DPI changes how sensitive your whole phone screen feels. Many players use <b>450–500 DPI on mid-range phones</b> and keep the default on flagships. Changing DPI is a normal phone setting, not a hack, but only change it if you know how to change it back — write down your original value first. If your phone feels strange in other apps, return to the default.</p>
+      </details>
+      <details>
+        <summary>2 finger, 3 finger or 4 finger claw — which is best?</summary>
+        <p><b>2 finger</b> is the easiest to learn and fine for casual play. <b>3 finger</b> adds a separate fire button for your index finger, so you can aim and shoot at the same time — a big step up. <b>4 finger claw</b> is what most pro players use because you can move, aim, shoot and jump together, but it takes 1–2 weeks of practice. Start with the HUD layout tool above and don't switch setups every day.</p>
+      </details>
+      <details>
+        <summary>How often should I change my sensitivity?</summary>
+        <p>Not often. Pick one setup and play with it for at least <b>3–4 days</b> so your muscle memory can learn it. Players who copy a new pro player's settings every day never get consistent aim. Small ±5 adjustments are fine; full resets are not.</p>
+      </details>
+      <details>
+        <summary>Will these settings work on my phone?</summary>
+        <p>The finder covers <b>1,500+ phone models</b> and adjusts settings for low-end, mid-range, strong and flagship phones, because a slow phone needs slightly higher sensitivity to feel responsive. If your exact model isn't listed, choose a generic phone with similar RAM under “Other / not listed”.</p>
+      </details>
+      <details>
+        <summary>Is using SensiWala safe? Can I get banned?</summary>
+        <p>Yes, it is safe. SensiWala only suggests normal in-game settings — sensitivity values, button sizes and HUD positions that you type into the game yourself. There are no hacks, mods, panels or files to download, so there is nothing that breaks the game's rules.</p>
+      </details>
+      <details>
+        <summary>What is the best sensitivity for the M1887 / MP40 / AWM?</summary>
+        <p>Each gun drags differently, so use the <b>gun sensitivity tool</b> above and pick your exact weapon — it covers shotguns like the M1887, SMGs like the MP40, snipers like the AWM and 45+ more guns. As a rough guide, shotguns and pistols want very high General (around <b>190–200</b>) for one-tap drags, while snipers feel better lower and steadier (around <b>150–165</b>) so the scope doesn't slide past the head.</p>
+      </details>
+      <details>
+        <summary>How can I improve my aim and headshot rate?</summary>
+        <p>Three things: <b>one sensitivity setup</b> you stick with for days, a <b>HUD layout</b> that lets you aim and shoot at the same time, and <b>daily practice</b>. The aim trainer above builds raw tap speed and accuracy in 30-second rounds, and the training ground in-game turns that speed into real drag headshots. Ten focused minutes a day beats copying a new pro setup every day.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT / PRIVACY / CONTACT ============ -->
+  <section class="tool" id="about">
+    <div class="tool-head">
+      <div class="tool-num">i</div>
+      <div>
+        <h2>About SensiWala</h2>
+        <p>Who we are, what happens to your data, and how to reach us.</p>
+      </div>
+    </div>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>About</h3>
+        <p>SensiWala is a free fan-made website with simple tools for mobile gamers: a Free Fire sensitivity finder, gun-wise sensitivity settings, HUD layout presets, a stylish name generator, random challenges, an aim trainer and a reaction &amp; CPS test.</p>
+        <p>Every setting here is a <b>starting point, not a guarantee</b> — the best sensitivity is the one you practise with. SensiWala is <b>not affiliated with, endorsed by, or connected to Garena or Free Fire</b>. All game names and trademarks belong to their respective owners.</p>
+      </div>
+      <div class="info-card" id="privacy">
+        <h3>Privacy Policy</h3>
+        <p>All SensiWala tools run <b>entirely in your browser</b>. The names you type, the phone and gun you pick and your aim trainer and test scores are <b>not sent to us and not collected</b> — there are no accounts and no sign-up.</p>
+        <p>To save you time, the site remembers your last selected phone, gun, best aim score and tool settings in your browser's <b>local storage</b> on your own device. You can clear this anytime in your browser settings.</p>
+        <p>In the future, SensiWala may show ads (for example through Google AdSense). Ad providers may use <b>cookies</b> to show relevant ads and measure performance, under their own privacy policies. If that changes, this policy will be updated here first.</p>
+        <p style="font-size:.88rem">Last updated: 18 December 2026.</p>
+      </div>
+      <div class="info-card" id="contact">
+        <h3>Contact</h3>
+        <p>Found a bug, or is your phone model missing from the list? We'd love to hear about it.</p>
+        <p>A public contact email will be listed here before ads are enabled on the site. Until then, if you found SensiWala through a friend or a video, send your feedback back through that same place — and share the site with your squad using the WhatsApp buttons on each tool.</p>
+      </div>
+    </div>
+  </section>
+
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top">Sensi<em>Wala</em></a>
+        <p>Find your perfect sensi. Free tools for mobile players — sensitivity settings for 1,500+ phones and 49 guns, HUD layouts, stylish names, challenges and aim practice. No downloads, no sign-up.</p>
+      </div>
+      <div class="foot-col">
+        <h3>Tools</h3>
+        <ul>
+          <li><a href="#sensi">Sensitivity Finder</a></li>
+          <li><a href="#hud">HUD Layouts</a></li>
+          <li><a href="#names">Stylish Names</a></li>
+          <li><a href="#challenge">Challenges</a></li>
+          <li><a href="#guns">Gun Sensitivity</a></li>
+          <li><a href="#aim">Aim Trainer</a></li>
+          <li><a href="#test">Reaction / CPS Test</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>Site</h3>
+        <ul>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#privacy">Privacy Policy</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#top">Back to top</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p class="foot-small">© 2026 SensiWala</p>
+      <p class="foot-small">Free Fire is a trademark of Garena. This is an unofficial fan site and is not affiliated with Garena.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="teleport" id="teleport">
+  <div class="teleport-panel" id="teleportPanel" hidden role="menu" aria-label="Teleport to a tool">
+    <div class="teleport-head">
+      <h3>Teleport to…</h3>
+      <button class="teleport-close" id="teleportClose" type="button" aria-label="Close teleport menu">×</button>
+    </div>
+    <div class="teleport-grid">
+      <a href="#sensi" data-teleport="sensi"><span class="t-num">01</span>Sensitivity</a>
+      <a href="#hud" data-teleport="hud"><span class="t-num">02</span>HUD Layout</a>
+      <a href="#names" data-teleport="names"><span class="t-num">03</span>Names</a>
+      <a href="#challenge" data-teleport="challenge"><span class="t-num">04</span>Challenge</a>
+      <a href="#guns" data-teleport="guns"><span class="t-num">05</span>Gun Sensitivity</a>
+      <a href="#aim" data-teleport="aim"><span class="t-num">06</span>Aim Trainer</a>
+      <a href="#test" data-teleport="test"><span class="t-num">07</span>Reaction / CPS</a>
+      <a href="#faq" data-teleport="faq"><span class="t-num">?</span>FAQ</a>
+      <a href="#about" data-teleport="about"><span class="t-num">i</span>About</a>
+      <a href="#top" data-teleport="top"><span class="t-num">↑</span>Back to top</a>
+    </div>
+  </div>
+  <button class="teleport-btn" id="teleportBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="teleportPanel">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#ffffff" stroke-width="3"/><path d="M20 2v10M20 28v10M2 20h10M28 20h10" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="20" r="2.6" fill="#ffffff"/></svg>
+    Teleport
+  </button>
+</div>
+
+<dialog class="phone-dialog" id="phoneDialog" aria-labelledby="phoneDialogTitle">
+  <div class="pd-head">
+    <div class="pd-head-row">
+      <div>
+        <h3 id="phoneDialogTitle">Choose your phone</h3>
+        <p>Search your exact model — Samsung, Redmi, Infinix, Tecno, Vivo, Oppo, Realme, iPhone and many more.</p>
+      </div>
+      <button class="pd-close" id="phoneDialogClose" type="button" aria-label="Close phone picker">×</button>
+    </div>
+    <div class="pd-tools">
+      <input type="text" id="phoneSearch" placeholder="Search model — e.g. A26, Hot 40, Note 13, iPhone 13" autocomplete="off" aria-label="Search phone model" />
+      <select id="phoneBrand" aria-label="Filter by brand">
+        <option value="">All brands</option>
+      </select>
+    </div>
+    <div class="pd-popular" id="phonePopular" aria-label="Popular phones"></div>
+  </div>
+  <div class="pd-list" id="phoneList"></div>
+  <div class="pd-foot" id="phoneListCount" aria-live="polite"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+  }
+  function copyText(text, msg){
+    function done(){ toast(msg || "Copied ✓"); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ toast("Copy failed — select it manually"); }
+      document.body.removeChild(ta);
+    }
+  }
+  function segWire(id, attr, onPick){
+    var box = $(id), btns = box.querySelectorAll("button");
+    btns.forEach(function(b){
+      b.addEventListener("click", function(){
+        btns.forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+        b.setAttribute("aria-pressed","true");
+        onPick(b.getAttribute(attr));
+      });
+    });
+  }
+  function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+  /* Share links point at the live public site, so a shared result
+     always opens the real SensiWala page for the receiver. */
+  var SITE_URL = "https://sensiwala.vercel.app/";
+  function waHref(text){
+    return "https://wa.me/?text=" + encodeURIComponent(text + "\n\nTry it free: " + SITE_URL);
+  }
+  function setShare(id, text){
+    var el = $(id);
+    if (el) el.setAttribute("href", waHref(text));
+  }
+
+  /* Remember the visitor's last phone + tool settings on their own
+     device (local storage only — nothing is sent anywhere). */
+  var PREFS = {};
+  try { PREFS = JSON.parse(window.localStorage.getItem("playsensi-settings") || "{}") || {}; } catch(e){ PREFS = {}; }
+  function savePrefs(patch){
+    for (var k in patch) PREFS[k] = patch[k];
+    try { window.localStorage.setItem("playsensi-settings", JSON.stringify(PREFS)); } catch(e){}
+  }
+  function setSeg(id, attr, value){
+    var box = $(id); if (!box) return;
+    box.querySelectorAll("button").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute(attr) === String(value) ? "true" : "false");
+    });
+  }
+
+  /* ---------- hero sensi demo ---------- */
+  var pad = $("pad"), cross = $("crosshair"), slider = $("demoSensi"), sliderVal = $("demoSensiVal");
+  var target = {x:120,y:90}, pos = {x:120,y:90}, raf = null;
+  function place(){
+    var r = pad.getBoundingClientRect();
+    if (!target.init){ target.x = pos.x = r.width/2; target.y = pos.y = r.height/2; target.init = true; }
+    cross.style.transform = "translate(" + pos.x + "px," + pos.y + "px)";
+  }
+  function animate(){
+    var sensi = parseInt(slider.value,10);
+    var k = 0.03 + (sensi/200)*0.55;           // low sensi = slow drag, high = snappy
+    pos.x += (target.x-pos.x)*k;
+    pos.y += (target.y-pos.y)*k;
+    place();
+    if (Math.abs(target.x-pos.x) > .4 || Math.abs(target.y-pos.y) > .4) raf = requestAnimationFrame(animate);
+    else raf = null;
+  }
+  function padMove(e){
+    var r = pad.getBoundingClientRect();
+    target.x = Math.max(0, Math.min(r.width, e.clientX-r.left));
+    target.y = Math.max(0, Math.min(r.height, e.clientY-r.top));
+    if (!raf) raf = requestAnimationFrame(animate);
+  }
+  pad.addEventListener("pointermove", padMove);
+  pad.addEventListener("pointerdown", padMove);
+  slider.addEventListener("input", function(){
+    sliderVal.textContent = slider.value;
+    if (!raf) raf = requestAnimationFrame(animate);
+  });
+  window.addEventListener("resize", place);
+  place();
+
+  /* ---------- 1. sensitivity finder ---------- */
+  /* Phone catalog: every model maps to a performance tier
+     (low / mid / high / flag) which drives the settings below. */
+  var TIER_LABEL = {low:"Low-end", mid:"Mid-range", high:"Strong", flag:"Flagship"};
+  var PHONES = [], PHONE_SEEN = {};
+  function addPhones(brand, tier, list){
+    list.split("|").forEach(function(m){
+      m = m.trim(); if (!m) return;
+      var full = (brand.indexOf("Other") === 0 || m.toLowerCase().indexOf(brand.toLowerCase()) === 0) ? m : brand + " " + m;
+      var key = full.toLowerCase();
+      if (PHONE_SEEN[key]) return;
+      PHONE_SEEN[key] = true;
+      PHONES.push({brand:brand, name:full, tier:tier,
+        search:(brand + " " + full).toLowerCase().replace(/[^a-z0-9]+/g," ")});
+    });
+  }
+
+  /* Samsung — Galaxy A / M / F / S / Z / Note */
+  addPhones("Samsung","low","Galaxy A01|Galaxy A01 Core|Galaxy A02|Galaxy A02s|Galaxy A03|Galaxy A03 Core|Galaxy A03s|Galaxy A04|Galaxy A04e|Galaxy A04s|Galaxy A05|Galaxy A06|Galaxy A10|Galaxy A10s|Galaxy A11|Galaxy A12|Galaxy A20|Galaxy A20s|Galaxy A21|Galaxy A21s|Galaxy M01|Galaxy M01 Core|Galaxy M02|Galaxy M02s|Galaxy M04|Galaxy M05|Galaxy M10|Galaxy M11|Galaxy M12|Galaxy F02s|Galaxy F04|Galaxy F05|Galaxy F12");
+  addPhones("Samsung","mid","Galaxy A05s|Galaxy A07|Galaxy A13|Galaxy A14|Galaxy A15|Galaxy A16|Galaxy A17|Galaxy A22|Galaxy A23|Galaxy A24|Galaxy A25|Galaxy A26 5G|Galaxy A30|Galaxy A30s|Galaxy A31|Galaxy A32|Galaxy A33|Galaxy A34|Galaxy A35|Galaxy A36|Galaxy A42|Galaxy A50|Galaxy A50s|Galaxy A51|Galaxy A52|Galaxy A52s|Galaxy A53|Galaxy A54|Galaxy A55|Galaxy A56|Galaxy A60|Galaxy A70|Galaxy A71|Galaxy A72|Galaxy A73|Galaxy A80|Galaxy A90|Galaxy M13|Galaxy M14|Galaxy M15|Galaxy M16|Galaxy M21|Galaxy M22|Galaxy M23|Galaxy M30|Galaxy M30s|Galaxy M31|Galaxy M31s|Galaxy M32|Galaxy M33|Galaxy M34|Galaxy M35|Galaxy M36|Galaxy M40|Galaxy M42|Galaxy M44|Galaxy M51|Galaxy M52|Galaxy M53|Galaxy M54|Galaxy M55|Galaxy M56|Galaxy F13|Galaxy F14|Galaxy F15|Galaxy F16|Galaxy F22|Galaxy F23|Galaxy F34|Galaxy F41|Galaxy F42|Galaxy F54|Galaxy F55|Galaxy F56|Galaxy Note10 Lite");
+  addPhones("Samsung","high","Galaxy S10|Galaxy S10+|Galaxy S10e|Galaxy S20|Galaxy S20+|Galaxy S20 FE|Galaxy S21|Galaxy S21+|Galaxy S21 FE|Galaxy S22|Galaxy S22+|Galaxy S23|Galaxy S23 FE|Galaxy S24 FE|Galaxy Note10|Galaxy Note10+|Galaxy Note20|Galaxy Z Flip|Galaxy Z Flip3|Galaxy Z Flip4|Galaxy Z Fold2|Galaxy Z Fold3");
+  addPhones("Samsung","flag","Galaxy S20 Ultra|Galaxy S21 Ultra|Galaxy S22 Ultra|Galaxy S23+|Galaxy S23 Ultra|Galaxy S24|Galaxy S24+|Galaxy S24 Ultra|Galaxy S25|Galaxy S25+|Galaxy S25 Ultra|Galaxy S25 Edge|Galaxy Note20 Ultra|Galaxy Z Flip5|Galaxy Z Flip6|Galaxy Z Flip7|Galaxy Z Fold4|Galaxy Z Fold5|Galaxy Z Fold6|Galaxy Z Fold7");
+
+  /* Xiaomi — Redmi + Mi/Xiaomi */
+  addPhones("Xiaomi","low","Redmi 6|Redmi 6A|Redmi 7|Redmi 7A|Redmi 8|Redmi 8A|Redmi 8A Dual|Redmi 9|Redmi 9A|Redmi 9C|Redmi 9 Prime|Redmi 10A|Redmi 10C|Redmi 12C|Redmi 13C|Redmi 14C|Redmi A1|Redmi A1+|Redmi A2|Redmi A2+|Redmi A3|Redmi A4|Redmi A5|Redmi Note 7|Redmi Note 8");
+  addPhones("Xiaomi","mid","Redmi 9 Power|Redmi 9T|Redmi 10|Redmi 10 Prime|Redmi 10 5G|Redmi 11 Prime|Redmi 12|Redmi 12 5G|Redmi 13|Redmi 13 5G|Redmi 14|Redmi 14 5G|Redmi 15|Redmi 15 5G|Redmi Note 7 Pro|Redmi Note 8 Pro|Redmi Note 9|Redmi Note 9 Pro|Redmi Note 9 Pro Max|Redmi Note 9S|Redmi Note 10|Redmi Note 10S|Redmi Note 10 Pro|Redmi Note 10 Pro Max|Redmi Note 11|Redmi Note 11S|Redmi Note 11 Pro|Redmi Note 11 Pro+|Redmi Note 11T|Redmi Note 12|Redmi Note 12 Pro|Redmi Note 12 Pro+|Redmi Note 12 Turbo|Redmi Note 13|Redmi Note 13 Pro|Redmi Note 13 Pro+|Redmi Note 13R|Redmi Note 14|Redmi Note 14 Pro|Redmi Note 14 Pro+|Redmi Note 14R|Redmi Note 15|Redmi Note 15 Pro|Redmi Note 15 Pro+|Xiaomi 11 Lite|Xiaomi 11 Lite NE|Xiaomi 11i|Xiaomi 11T|Xiaomi 12 Lite|Xiaomi 12X|Xiaomi 13 Lite|Xiaomi 13T|Xiaomi Civi|Xiaomi Civi 2|Xiaomi Civi 3|Xiaomi Civi 4 Pro");
+  addPhones("Xiaomi","high","Redmi Note 11T Pro|Redmi K40|Redmi K40 Pro|Redmi K50|Redmi K50 Pro|Redmi K50 Gaming|Redmi K60|Redmi K60 Pro|Redmi K60E|Redmi K70|Redmi K70 Pro|Redmi K70E|Redmi K80|Redmi Turbo 3|Redmi Turbo 4|Xiaomi 11|Xiaomi 11 Pro|Xiaomi 11 Ultra|Xiaomi 11T Pro|Xiaomi 12|Xiaomi 12 Pro|Xiaomi 12S|Xiaomi 12S Pro|Xiaomi 12T|Xiaomi 12T Pro|Xiaomi 13|Xiaomi 13 Pro|Xiaomi 13T Pro|Xiaomi 14|Xiaomi 14T|Xiaomi 14T Pro|Xiaomi 15T|Xiaomi Mix 4");
+  addPhones("Xiaomi","flag","Xiaomi 12S Ultra|Xiaomi 13 Ultra|Xiaomi 14 Pro|Xiaomi 14 Ultra|Xiaomi 15|Xiaomi 15 Pro|Xiaomi 15 Ultra|Xiaomi 15T Pro|Xiaomi Mix Fold 2|Xiaomi Mix Fold 3|Xiaomi Mix Fold 4");
+
+  /* Poco */
+  addPhones("Poco","low","C3|C31|C40|C50|C51|C55|C61|C65|C71|C75|M2|M3|M3 Pro");
+  addPhones("Poco","mid","M2 Pro|M4|M4 Pro|M4 5G|M5|M5s|M6|M6 Pro|M6 Plus|M7|M7 Pro|X2|X3|X3 Pro|X3 GT|X4|X4 GT|X4 Pro|X5|X5 Pro|X6|X6 Neo|X7|F3|F3 GT|F4|F4 GT");
+  addPhones("Poco","high","X6 Pro|X7 Pro|F2 Pro|F5|F5 Pro|F6|F6 Pro|F7|F7 Pro");
+  addPhones("Poco","flag","F7 Ultra");
+
+  /* Infinix — Hot / Note / Smart / GT / Zero */
+  addPhones("Infinix","low","Smart 5|Smart 6|Smart 6 Plus|Smart 6 HD|Smart 7|Smart 7 HD|Smart 7 Plus|Smart 8|Smart 8 Plus|Smart 8 Pro|Smart 9|Smart 9 HD|Smart 10|Smart 10 Plus|Hot 8|Hot 9|Hot 9 Play|Hot 10|Hot 10 Play|Hot 10i|Hot 10S|Hot 11|Hot 11 Play|Hot 11S|Hot 12|Hot 12 Play|Hot 12i|Hot 20|Hot 20 Play|Hot 20i|Hot 30i|Hot 40i|Hot 50i|Hot 60i");
+  addPhones("Infinix","mid","Hot 12 Pro|Hot 20 5G|Hot 20S|Hot 30|Hot 30 5G|Hot 30 Play|Hot 40|Hot 40 Pro|Hot 40 5G|Hot 50|Hot 50 Pro|Hot 50 Pro+|Hot 50 5G|Hot 60|Hot 60 Pro|Hot 60 Pro+|Hot 60 5G|Note 7|Note 7 Lite|Note 8|Note 8i|Note 10|Note 10 Pro|Note 11|Note 11 Pro|Note 11S|Note 12|Note 12 Pro|Note 12 VIP|Note 30|Note 30 Pro|Note 30 5G|Note 30 VIP|Note 40|Note 40 Pro|Note 40 Pro+|Note 40 5G|Note 40 Racing|Note 50|Note 50 Pro|Note 50X|Note 50S|Zero 5G 2023|Zero 20|Zero 30|Zero 30 5G|Zero 40|Zero 40 5G");
+  addPhones("Infinix","high","GT 10 Pro|GT 20 Pro|GT 30 Pro|Note 50 Pro+|Zero Ultra");
+
+  /* Tecno — Spark / Camon / Pova / Phantom / Pop */
+  addPhones("Tecno","low","Pop 5|Pop 5 LTE|Pop 6|Pop 6 Pro|Pop 7|Pop 7 Pro|Pop 8|Pop 9|Spark Go 2020|Spark Go 2021|Spark Go 2022|Spark Go 2023|Spark Go 2024|Spark Go 1|Spark Go 2|Spark 5|Spark 5 Pro|Spark 6|Spark 6 Go|Spark 6 Air|Spark 7|Spark 7P|Spark 7T|Spark 8|Spark 8C|Spark 8P|Spark 8 Pro|Spark 9|Spark 9 Pro|Spark 9T|Spark 10|Spark 10C|Spark 10 Pro|Spark 20|Spark 20C");
+  addPhones("Tecno","mid","Spark 20 Pro|Spark 20 Pro+|Spark 30|Spark 30C|Spark 30 Pro|Spark 40|Spark 40 Pro|Spark 40 Pro+|Camon 12|Camon 12 Air|Camon 15|Camon 15 Pro|Camon 16|Camon 16 Pro|Camon 16 Premier|Camon 17|Camon 17 Pro|Camon 17P|Camon 18|Camon 18P|Camon 18 Premier|Camon 19|Camon 19 Pro|Camon 19 Neo|Camon 20|Camon 20 Pro|Camon 20 Premier|Camon 30|Camon 30 5G|Camon 30 Pro|Camon 30 Premier|Camon 40|Camon 40 Pro|Camon 40 Pro 5G|Camon 40 Premier|Pova 2|Pova 3|Pova 4|Pova 4 Pro|Pova 5|Pova 5 Pro|Pova 6|Pova 6 Neo|Pova 7|Pova 7 Pro");
+  addPhones("Tecno","high","Pova 6 Pro|Pova 6 Pro 5G|Phantom X|Phantom X2|Phantom X2 Pro|Phantom V Flip|Phantom V Fold|Phantom V Fold2");
+
+  /* Vivo — Y / V / T / X */
+  addPhones("Vivo","low","Y01|Y02|Y02s|Y02t|Y03|Y03t|Y04|Y11|Y12|Y12s|Y12G|Y15|Y15s|Y15a|Y16|Y17|Y17s|Y18|Y18e|Y19|Y19e|Y19s|Y20|Y20s|Y20i|Y21|Y21s|Y21T|Y22|Y22s");
+  addPhones("Vivo","mid","Y27|Y27s|Y28|Y28s|Y29|Y29s|Y30|Y31|Y33|Y33s|Y33T|Y35|Y36|Y39|Y50|Y51|Y51A|Y52|Y53s|Y56|Y58|Y73|Y75|Y76|Y77|Y78|Y79|Y100|Y200|Y200e|Y200 Pro|Y300|Y300 Plus|Y400|V20|V20 Pro|V20 SE|V21|V21e|V23|V23e|V23 Pro|V25|V25e|V25 Pro|V27|V27e|V27 Pro|V29|V29e|V29 Pro|V30|V30e|V30 Pro|V30 Lite|V40|V40e|V40 Lite|V40 Pro|V50|V50e|V50 Lite|T1|T1 Pro|T1x|T2|T2 Pro|T2x|T3|T3 Pro|T3x|T3 Lite|T4|T4 Pro|T4x|T4 Lite|S1|S1 Pro|Z1 Pro|Z1x");
+  addPhones("Vivo","high","V50 Pro|X60|X60 Pro|X70|X70 Pro|X80|X80 Pro|X90|X90 Pro|X100|X100 Pro|X200|X200 Pro|X200 FE");
+  addPhones("Vivo","flag","X90 Pro+|X100 Ultra|X200 Ultra|X Fold|X Fold2|X Fold3|X Fold3 Pro");
+
+  /* iQOO */
+  addPhones("iQOO","mid","Z3|Z5|Z6|Z6 Pro|Z6 Lite|Z7|Z7 Pro|Z7s|Z7x|Z9|Z9x|Z9 Lite|Z9s|Z9s Pro|Z10|Z10x|Z10 Lite|Neo 6|Neo 6 SE|Neo 7|Neo 7 Pro|Neo 7 SE|Neo 8|Neo 9|Neo 9 Pro|Neo 10|Neo 10R|7|7 Legend|9|9 Pro|9 SE|9T");
+  addPhones("iQOO","high","8|8 Pro|10|10 Pro|11|11 Pro|11S|12|13|Neo 10 Pro");
+  addPhones("iQOO","flag","12 Pro|13 Pro");
+
+  /* Oppo — A / Reno / Find / K / F */
+  addPhones("Oppo","low","A1k|A5s|A7|A9 2020|A11|A12|A15|A15s|A16|A16e|A16k|A17|A17k|A18|A31|A32|A33|A35|A38|A39|A40|A40m|A52|A53|A53s|A54|A55|A55s|A56|A57|A57s|A58|A59|A60|A76|A77|A77s|A78|A78 5G|A79|A80|A83|A92|A93|A94|A95|A96|A97|A98");
+  addPhones("Oppo","mid","Reno2|Reno2 F|Reno2 Z|Reno3|Reno3 Pro|Reno4|Reno4 Pro|Reno5|Reno5 Pro|Reno5 Lite|Reno6|Reno6 Pro|Reno6 Lite|Reno7|Reno7 Pro|Reno7 Lite|Reno8|Reno8 Pro|Reno8 Lite|Reno8 T|Reno10|Reno10 Pro|Reno10 Pro+|Reno11|Reno11 Pro|Reno11 F|Reno12|Reno12 Pro|Reno12 F|Reno13|Reno13 Pro|Reno13 F|Reno14|Reno14 Pro|Reno14 F|K10|K10x|K11|K11x|K12|K12x|K13|K13x|F11|F11 Pro|F15|F17|F17 Pro|F19|F19 Pro|F21 Pro|F23|F25 Pro|F27|F27 Pro|F27 Pro+|F29|F29 Pro");
+  addPhones("Oppo","high","Find X2|Find X2 Pro|Find X3|Find X3 Pro|Find X5|Find X5 Pro|Find X6|Find X6 Pro|Find X7|Find X8|Find X8 Pro|Find N|Find N2|Find N2 Flip|Find N3|Find N3 Flip|Find N5");
+  addPhones("Oppo","flag","Find X7 Ultra|Find X8 Ultra");
+
+  /* Realme — C / Note / Narzo / number / GT */
+  addPhones("Realme","low","C2|C3|C11|C12|C15|C17|C20|C21|C21Y|C25|C25Y|C25s|C30|C30s|C31|C33|C35|C51|C53|C55|C61|C63|C65|C67|C71|C73|C75|C75x|Note 50|Note 60|Note 60x|Note 70|Narzo 10|Narzo 10A|Narzo 20|Narzo 20A|Narzo 30A|Narzo 50A|Narzo 50i|Narzo N53|Narzo N55|Narzo N61|Narzo N63|Narzo N65");
+  addPhones("Realme","mid","5|5 Pro|5i|5s|6|6 Pro|6i|6s|7|7 Pro|7i|8|8 Pro|8i|8s|9|9 Pro|9 Pro+|9i|9 5G|10|10 Pro|10 Pro+|11|11 Pro|11 Pro+|11x|12|12 Pro|12 Pro+|12x|12+|13|13 Pro|13 Pro+|13x|13+|14|14 Pro|14 Pro+|14x|14T|15|15 Pro|15T|15x|X|XT|X2|X2 Pro|X3|X3 SuperZoom|X7|X7 Pro|X7 Max|X50|X50 Pro|Narzo 20 Pro|Narzo 30|Narzo 30 Pro|Narzo 50|Narzo 50 Pro|Narzo 60|Narzo 60x|Narzo 70|Narzo 70 Pro|Narzo 70 Turbo|Narzo 80|Narzo 80 Lite|Narzo 80 Pro");
+  addPhones("Realme","high","GT Neo|GT Neo2|GT Neo3|GT Neo3T|GT Neo5|GT Neo5 SE|GT Neo6|GT Neo6 SE|GT 2|GT 2 Pro|GT3|GT5|GT5 Pro|GT6|GT6T|GT7|GT7T");
+  addPhones("Realme","flag","GT 7 Pro");
+
+  /* Apple iPhone */
+  addPhones("Apple","low","iPhone 6|iPhone 6 Plus|iPhone 6s|iPhone 6s Plus|iPhone 7|iPhone 7 Plus|iPhone 8|iPhone 8 Plus|iPhone SE (2016)|iPhone SE (2020)|iPhone SE (2022)");
+  addPhones("Apple","mid","iPhone X|iPhone XR|iPhone XS|iPhone XS Max|iPhone 11|iPhone 11 Pro|iPhone 11 Pro Max|iPhone 12 mini|iPhone 12|iPhone 12 Pro|iPhone 12 Pro Max|iPhone 13 mini|iPhone 13|iPhone 14|iPhone 14 Plus|iPhone 15|iPhone 15 Plus|iPhone 16|iPhone 16 Plus|iPhone 16e");
+  addPhones("Apple","high","iPhone 13 Pro|iPhone 13 Pro Max|iPhone 14 Pro|iPhone 14 Pro Max|iPhone 15 Pro|iPhone 15 Pro Max|iPhone 16 Pro|iPhone 16 Pro Max|iPhone 17|iPhone 17 Air");
+  addPhones("Apple","flag","iPhone 17 Pro|iPhone 17 Pro Max");
+
+  /* OnePlus */
+  addPhones("OnePlus","low","Nord N10|Nord N20|Nord N20 SE|Nord N30|Nord N30 SE|Nord N100|Nord N200|Nord N300|Nord CE 2 Lite|Nord CE3 Lite|Nord CE4 Lite");
+  addPhones("OnePlus","mid","Nord|Nord 2|Nord 2T|Nord 3|Nord 4|Nord 5|Nord CE|Nord CE2|Nord CE3|Nord CE4|Nord CE5|6|6T|7|7T|7 Pro|7T Pro|8|8T|8 Pro|9|9R|9RT|9 Pro|10R|10T|10 Pro");
+  addPhones("OnePlus","high","11|11R|12|12R|13|13R|13s|13T|Ace|Ace Pro|Ace 2|Ace 2 Pro|Ace 3|Ace 3 Pro|Ace 5|Ace 5 Pro");
+  addPhones("OnePlus","flag","Open");
+
+  /* Google Pixel */
+  addPhones("Google","mid","Pixel 3|Pixel 3 XL|Pixel 3a|Pixel 3a XL|Pixel 4|Pixel 4 XL|Pixel 4a|Pixel 4a 5G|Pixel 5|Pixel 5a|Pixel 6|Pixel 6a|Pixel 7|Pixel 7a|Pixel 8|Pixel 8a|Pixel 9|Pixel 9a");
+  addPhones("Google","high","Pixel 6 Pro|Pixel 7 Pro|Pixel 8 Pro|Pixel 9 Pro|Pixel 9 Pro XL|Pixel 10|Pixel 10 Pro|Pixel 10 Pro XL");
+  addPhones("Google","flag","Pixel Fold|Pixel 9 Pro Fold|Pixel 10 Pro Fold");
+
+  /* Motorola — Moto G / E / Edge / Razr */
+  addPhones("Motorola","low","Moto E6|Moto E6 Plus|Moto E6s|Moto E7|Moto E7 Plus|Moto E7 Power|Moto E7i Power|Moto E13|Moto E14|Moto E15|Moto E20|Moto E22|Moto E22i|Moto E22s|Moto E32|Moto E32s|Moto E40|Moto G04|Moto G04s|Moto G05|Moto G06|Moto G06 Power|Moto G Play (2024)");
+  addPhones("Motorola","mid","Moto G8|Moto G8 Plus|Moto G8 Power|Moto G9|Moto G9 Play|Moto G9 Plus|Moto G9 Power|Moto G10|Moto G10 Power|Moto G20|Moto G30|Moto G31|Moto G32|Moto G34|Moto G35|Moto G40 Fusion|Moto G42|Moto G45|Moto G50|Moto G50 5G|Moto G51|Moto G52|Moto G53|Moto G54|Moto G55|Moto G56|Moto G60|Moto G60s|Moto G62|Moto G64|Moto G71|Moto G72|Moto G73|Moto G75|Moto G82|Moto G84|Moto G85|Moto G86|Moto G100|Moto G200|Edge 20|Edge 20 Pro|Edge 20 Lite|Edge 20 Fusion|Edge 30|Edge 30 Pro|Edge 30 Fusion|Edge 30 Neo|Edge 30 Ultra|Edge 40|Edge 40 Pro|Edge 40 Neo|Edge 50|Edge 50 Pro|Edge 50 Fusion|Edge 50 Neo|Edge 60|Edge 60 Pro|Edge 60 Fusion|Edge 60 Stylus");
+  addPhones("Motorola","high","Edge 50 Ultra|Razr 40|Razr 40 Ultra|Razr 50|Razr 50 Ultra|Razr 60|Razr 60 Ultra");
+
+  /* Honor */
+  addPhones("Honor","low","X5|X5 Plus|X5b|X6|X6a|X6b|X7|X7a|X7b|X7c|X8|X8a|X8b|X8c|X9|X9a|X9b|X9c|Play 5|Play 5T|Play 6T|Play 7T|Play 8T|Play 9T");
+  addPhones("Honor","mid","50|50 Lite|60|60 Pro|60 SE|70|70 Pro|80|80 Pro|80 SE|90|90 Pro|90 Lite|100|100 Pro|200|200 Pro|200 Lite|300|300 Pro|400|400 Lite|Magic4 Lite|Magic5 Lite|Magic6 Lite|Magic7 Lite");
+  addPhones("Honor","high","Magic3|Magic3 Pro|Magic4|Magic4 Pro|Magic5|Magic5 Pro|Magic6|Magic6 Pro|Magic7|Magic7 Pro|Magic V|Magic V2|Magic Vs|Magic Vs2|Magic V3");
+
+  /* Huawei */
+  addPhones("Huawei","low","Y5 2019|Y6 2019|Y6p|Y6s|Y7 2019|Y7a|Y7p|Y8p|Y8s|Y9 2019|Y9 Prime 2019|Y9a|Y9s|Y60|Y61|Y62|Y70|Y70 Plus|Y71|Y72|Y73");
+  addPhones("Huawei","mid","nova 5T|nova 7|nova 7 SE|nova 7i|nova 8|nova 8i|nova 9|nova 9 SE|nova 10|nova 10 Pro|nova 10 SE|nova 11|nova 11 Pro|nova 11i|nova 12|nova 12 Pro|nova 12 SE|nova 12s|nova 12i|nova 13|nova 13 Pro|nova 13i|nova 14|nova 14 Pro|P30 Lite|P40 Lite|P50e|Mate 30 Lite");
+  addPhones("Huawei","high","P30|P30 Pro|P40|P40 Pro|P50|P50 Pro|P60|P60 Pro|Pura 70|Pura 70 Pro|Mate 20|Mate 20 Pro|Mate 30|Mate 30 Pro|Mate 40|Mate 40 Pro|Mate 50|Mate 50 Pro|Mate 60|Mate 60 Pro|Mate 70|Mate 70 Pro");
+
+  /* Nokia / HMD */
+  addPhones("Nokia","low","C1|C2|C3|C10|C20|C21|C21 Plus|C22|C30|C31|C32|G10|G11|G20|G21|G22|5.3|5.4");
+  addPhones("Nokia","mid","G42|G50|G60|X10|X20|X30|XR20|XR21|7.2|8.3 5G");
+  addPhones("HMD","low","Pulse|Pulse Plus|Pulse Pro|Arc|Aura|Key");
+  addPhones("HMD","mid","Skyline|Fusion|Crest|Crest Max");
+
+  /* Nothing / CMF */
+  addPhones("Nothing","mid","Phone (1)|Phone (2a)|Phone (2a) Plus|Phone (3a)|Phone (3a) Pro|CMF Phone 1|CMF Phone 2 Pro");
+  addPhones("Nothing","high","Phone (2)|Phone (3)");
+
+  /* Asus ROG / Zenfone */
+  addPhones("Asus","mid","Zenfone 7|Zenfone 7 Pro|Zenfone 8|Zenfone 8 Flip|Zenfone 9|Zenfone 10");
+  addPhones("Asus","high","Zenfone 11 Ultra|Zenfone 12 Ultra|ROG Phone 2|ROG Phone 3|ROG Phone 3 Strix|ROG Phone 5|ROG Phone 5s|ROG Phone 5 Ultimate|ROG Phone 6|ROG Phone 6 Pro|ROG Phone 6D|ROG Phone 6D Ultimate|ROG Phone 7|ROG Phone 7 Ultimate|ROG Phone 8|ROG Phone 8 Pro|ROG Phone 9|ROG Phone 9 Pro|ROG Phone 9 FE");
+
+  /* Sony Xperia */
+  addPhones("Sony","mid","Xperia 10 II|Xperia 10 III|Xperia 10 IV|Xperia 10 V|Xperia 10 VI|Xperia 10 VII|Xperia 5|Xperia 5 II|Xperia 5 III|Xperia 5 IV|Xperia 5 V");
+  addPhones("Sony","high","Xperia 1|Xperia 1 II|Xperia 1 III|Xperia 1 IV|Xperia 1 V|Xperia 1 VI|Xperia 1 VII|Xperia Pro|Xperia Pro-I");
+
+  /* itel (popular budget phones in Pakistan) */
+  addPhones("itel","low","A23|A24|A25|A26|A27|A33|A36|A37|A48|A49|A50|A56|A57|A58|A60|A60s|A70|A80|P17|P36|P37|P38|P40|P55|S15|S16|S17|S18|S23|Vision 1|Vision 1 Pro|Vision 2|Vision 2 Plus|Vision 3");
+  addPhones("itel","mid","P65|S24|S25|S25 Ultra|RS4|Power 70|City 100");
+
+  /* Gaming phones + others */
+  addPhones("RedMagic","high","3|3S|5G|5S|6|6 Pro|6R|6S|6S Pro|7|7 Pro|7S|7S Pro|8 Pro|8 Pro+|8S Pro|9 Pro|9 Pro+|10 Pro|10 Pro+|10 Air|10S Pro");
+  addPhones("Black Shark","high","2|2 Pro|3|3 Pro|3S|4|4 Pro|4S|4S Pro|5|5 Pro|5 RS");
+  addPhones("Lenovo","mid","K12|K13|K14|K14 Plus|K15|K15 Plus|Tab M10");
+  addPhones("Lenovo","high","Legion Phone Duel|Legion Phone Duel 2|Legion Y70|Legion Y90");
+  addPhones("LG","mid","Velvet|Wing|V50|V50S|V60|G8|G8X|G8S|K42|K52|K62|K71|Q52|Q62|Q92");
+  addPhones("Meizu","mid","Note 21|Note 21 Pro|21 Note|Lucky 08");
+  addPhones("Meizu","high","20|20 Pro|21|21 Pro|22");
+  addPhones("Sharp","mid","Aquos Sense6|Aquos Sense7|Aquos Sense8|Aquos Sense9|Aquos Wish3|Aquos Wish4");
+  addPhones("Sharp","high","Aquos R6|Aquos R7|Aquos R8|Aquos R8 Pro|Aquos R9|Aquos R9 Pro");
+  addPhones("ZTE","mid","Blade A34|Blade A54|Blade A55|Blade A75|Blade V40|Blade V41|Blade V50|Blade V60|Axon 40 Lite|Axon 50 Lite|Axon 60 Lite");
+  addPhones("ZTE","high","Axon 30 Ultra|Axon 40 Ultra|Axon 50 Ultra|nubia Z40 Pro|nubia Z50|nubia Z50 Ultra|nubia Z60 Ultra|nubia Z70 Ultra");
+
+  /* Fallback for anything not listed */
+  addPhones("Other / not listed","low","Generic low-end phone (2-3 GB RAM)");
+  addPhones("Other / not listed","mid","Generic mid-range phone (4-6 GB RAM)");
+  addPhones("Other / not listed","high","Generic strong phone (8 GB+ RAM)");
+  addPhones("Other / not listed","flag","Generic flagship phone (90-120 FPS)");
+
+  var selectedPhone = null;
+  PHONES.forEach(function(p){ if (p.name === "Samsung Galaxy A26 5G") selectedPhone = p; });
+  if (PREFS.phone) PHONES.forEach(function(p){ if (p.name === PREFS.phone) selectedPhone = p; });
+  if (!selectedPhone) selectedPhone = PHONES[0];
+
+  var playStyle = "headshot", fingers = "2", variation = 0;
+  if (["headshot","balanced","rush","sniper"].indexOf(PREFS.playStyle) !== -1) playStyle = PREFS.playStyle;
+  if (["2","3","4"].indexOf(PREFS.fingers) !== -1) fingers = PREFS.fingers;
+  setSeg("styleSeg","data-style",playStyle);
+  setSeg("fingerSeg","data-finger",fingers);
+  segWire("styleSeg","data-style",function(v){ playStyle=v; savePrefs({playStyle:v}); });
+  segWire("fingerSeg","data-finger",function(v){ fingers=v; savePrefs({fingers:v}); });
+
+  var BASE = {
+    headshot:{general:186, redDot:178, scope2:172, scope4:165, sniper:120, freeLook:150},
+    balanced:{general:165, redDot:158, scope2:150, scope4:142, sniper:110, freeLook:140},
+    rush:    {general:196, redDot:188, scope2:176, scope4:160, sniper:105, freeLook:185},
+    sniper:  {general:150, redDot:140, scope2:138, scope4:132, sniper:95,  freeLook:130}
+  };
+  var DEVICE_ADJ = {low:8, mid:0, high:-4, flag:-8};
+  var DPI = {low:"411", mid:"450–500", high:"520–580", flag:"Keep default"};
+  var FIRE_BTN = {"2":"52–58%", "3":"46–52%", "4":"40–46%"};
+  var ROWS = [
+    ["general","General"],["redDot","Red Dot"],["scope2","2x Scope"],
+    ["scope4","4x Scope"],["sniper","Sniper Scope"],["freeLook","Free Look"]
+  ];
+  var currentSensi = null;
+
+  function computeSensi(){
+    var device = selectedPhone.tier;
+    var base = BASE[playStyle], adj = DEVICE_ADJ[device];
+    var out = {};
+    ROWS.forEach(function(r,i){
+      var wobble = variation ? ((variation*(i+3)*7) % 11) - 5 : 0;
+      out[r[0]] = Math.max(60, Math.min(200, base[r[0]] + adj + wobble));
+    });
+    out.dpi = DPI[device];
+    out.fire = FIRE_BTN[fingers];
+    return out;
+  }
+  function renderSensi(){
+    currentSensi = computeSensi();
+    var html = '<div class="sensi-for">Settings for <b>' + escapeHtml(selectedPhone.name) + '</b> · ' + TIER_LABEL[selectedPhone.tier] + ' phone</div>';
+    ROWS.forEach(function(r){
+      var v = currentSensi[r[0]];
+      html += '<div class="sensi-row"><span class="name">'+r[1]+'</span>' +
+              '<span class="bar"><i data-w="'+(v/2)+'"></i></span>' +
+              '<span class="val">'+v+'</span></div>';
+    });
+    html += '<div class="extra-grid">' +
+            '<div class="extra"><div class="k">Fire button size</div><div class="v">'+currentSensi.fire+'</div></div>' +
+            '<div class="extra"><div class="k">DPI suggestion</div><div class="v">'+currentSensi.dpi+'</div></div></div>';
+    $("sensiResult").innerHTML = html;
+    setShare("shareSensi", sensiText());
+    requestAnimationFrame(function(){
+      document.querySelectorAll("#sensiResult .bar i").forEach(function(el){
+        el.style.width = el.getAttribute("data-w") + "%";
+      });
+    });
+  }
+  $("findSensi").addEventListener("click", function(){
+    variation = 0; renderSensi();
+    toast("Settings ready — test them in training 🎯");
+  });
+  $("varySensi").addEventListener("click", function(){
+    variation += 1; renderSensi();
+    toast("Variation " + (variation+1) + " — keep whichever suits you");
+  });
+  function sensiText(){
+    if (!currentSensi) currentSensi = computeSensi();
+    var lines = ["🎯 SensiWala — Free Fire Sensitivity", "Phone: " + selectedPhone.name];
+    ROWS.forEach(function(r){ lines.push(r[1] + ": " + currentSensi[r[0]]); });
+    lines.push("Fire Button: " + currentSensi.fire);
+    lines.push("DPI: " + currentSensi.dpi);
+    return lines.join("\n");
+  }
+  $("copySensi").addEventListener("click", function(){
+    copyText(sensiText(), "Settings copied ✓");
+  });
+  /* phone picker dialog */
+  var phoneDialog = $("phoneDialog"), phoneSearch = $("phoneSearch"),
+      phoneBrand = $("phoneBrand"), phoneList = $("phoneList");
+  (function buildBrandFilter(){
+    var counts = {}, order = [];
+    PHONES.forEach(function(p){
+      if (!counts[p.brand]){ counts[p.brand] = 0; order.push(p.brand); }
+      counts[p.brand]++;
+    });
+    order.forEach(function(b){
+      var opt = document.createElement("option");
+      opt.value = b; opt.textContent = b + " (" + counts[b] + ")";
+      phoneBrand.appendChild(opt);
+    });
+    $("phoneCountNote").textContent = PHONES.length + " phone models from " + order.length +
+      " brands — tap “Choose phone” and search your exact model.";
+  })();
+  function updatePhoneBtn(){
+    $("phoneBtnName").textContent = selectedPhone.name;
+    $("phoneBtnMeta").textContent = TIER_LABEL[selectedPhone.tier] + " phone · " + selectedPhone.brand;
+  }
+  function selectPhone(p){
+    selectedPhone = p;
+    savePrefs({phone:p.name});
+    variation = 0;
+    updatePhoneBtn();
+    renderSensi();
+    if (typeof gunReady !== "undefined" && gunReady) renderGun();
+    if (phoneDialog.open) phoneDialog.close();
+    toast(p.name + " selected 🎯");
+  }
+  function renderPhoneList(){
+    var q = phoneSearch.value.toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+    var compactQ = q.replace(/ /g,"");
+    var tokens = q ? q.split(" ") : [];
+    var brand = phoneBrand.value;
+    var html = "", lastBrand = "", shown = 0;
+    PHONES.forEach(function(p, idx){
+      if (brand && p.brand !== brand) return;
+      if (tokens.length){
+        var ok = tokens.every(function(t){ return p.search.indexOf(t) !== -1; }) ||
+                 p.search.replace(/ /g,"").indexOf(compactQ) !== -1;
+        if (!ok) return;
+      }
+      if (p.brand !== lastBrand){
+        lastBrand = p.brand;
+        html += '<h4 class="pd-brand">' + escapeHtml(p.brand) + '</h4>';
+      }
+      var current = (p === selectedPhone);
+      html += '<button type="button" class="pd-item" data-phone="' + idx + '"' +
+              (current ? ' aria-current="true"' : '') + '>' +
+              '<span class="pd-check">' + (current ? "✓" : "") + '</span>' +
+              '<span class="pd-name">' + escapeHtml(p.name) + '</span>' +
+              '<span class="pd-tier">' + TIER_LABEL[p.tier] + '</span></button>';
+      shown++;
+    });
+    if (!shown){
+      html = '<div class="pd-empty">No phone matches “' + escapeHtml(phoneSearch.value.trim()) +
+             '”.<br/>Try a shorter search like “A26” or “Hot 40” — or pick a generic phone under <b>Other / not listed</b>.</div>';
+    }
+    phoneList.innerHTML = html;
+    phoneList.scrollTop = 0;
+    $("phoneListCount").textContent = shown + " of " + PHONES.length + " phones shown" +
+      (brand ? " · " + brand : "") + " — tap your model to get its settings.";
+  }
+  (function buildPopular(){
+    var names = ["Samsung Galaxy A26 5G","Xiaomi Redmi Note 13","Infinix Hot 40","Tecno Spark 20 Pro",
+                 "Poco X6 Pro","Apple iPhone 13","Realme C55","Vivo Y28"];
+    var box = $("phonePopular");
+    names.forEach(function(n){
+      var p = null;
+      PHONES.forEach(function(x){ if (x.name === n) p = x; });
+      if (!p) return;
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = n;
+      b.addEventListener("click", function(){ selectPhone(p); });
+      box.appendChild(b);
+    });
+  })();
+  $("phoneBtn").addEventListener("click", function(){
+    phoneSearch.value = "";
+    phoneBrand.value = "";
+    renderPhoneList();
+    if (typeof phoneDialog.showModal === "function") phoneDialog.showModal();
+    else phoneDialog.setAttribute("open","");
+    setTimeout(function(){ phoneSearch.focus(); }, 60);
+  });
+  $("phoneDialogClose").addEventListener("click", function(){ phoneDialog.close(); });
+  phoneDialog.addEventListener("click", function(e){
+    var r = phoneDialog.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom){
+      phoneDialog.close();
+    }
+  });
+  phoneSearch.addEventListener("input", renderPhoneList);
+  phoneBrand.addEventListener("change", renderPhoneList);
+  phoneList.addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest("[data-phone]") : null;
+    if (!btn) return;
+    selectPhone(PHONES[parseInt(btn.getAttribute("data-phone"),10)]);
+  });
+  updatePhoneBtn();
+  renderSensi();
+
+
+  /* ---------- 2. HUD layout tool ---------- */
+  var HUD = {
+    "2": {
+      title:"2-Finger HUD — best for beginners",
+      caption:"2-finger layout: left thumb moves, right thumb aims, fires and jumps.",
+      desc:"Simple and comfortable. Everything important sits under your right thumb, with a big fire button so your drags land on the head. Perfect if you are new or play casually.",
+      roles:["Left thumb — move","Right thumb — aim + fire + jump"],
+      specs:[["Fire button","52–58%"],["Jump button","65–75%"],["Crouch button","55–65%"],["Scope button","60–70%"],["Gloo Wall button","60–70%"],["Button transparency","60–80%"]],
+      tip:"In Free Fire go to Settings → Controls → Custom HUD. Drag the fire button to the lower-right, make it big, and put jump just above it. Save and test in the training ground.",
+      buttons:[
+        ["MAP",7,15,8,""],["",16,70,21,"joy"],["HEAL",35,20,9,""],["BOMB",56,16,9,""],
+        ["SCOPE",90,15,10,""],["GLOO",66,32,10,""],["JUMP",93,38,11,""],["FIRE",83,66,18,"fire"],
+        ["CROUCH",69,85,10,""],["PRONE",56,88,9,""],["GUN",43,88,9,""]
+      ]
+    },
+    "3": {
+      title:"3-Finger HUD — aim and shoot together",
+      caption:"3-finger layout: left index finger fires, so your right thumb never stops aiming.",
+      desc:"The big step up. Your left index finger gets its own fire button at the top-left, which means you can drag for headshots while shooting — something 2-finger players cannot do.",
+      roles:["Left index — fire + scope","Left thumb — move","Right thumb — aim + jump + crouch"],
+      specs:[["Fire button (top-left)","45–52%"],["Jump button","60–70%"],["Crouch button","55–65%"],["Scope button","55–65%"],["Gloo Wall button","60–70%"],["Button transparency","50–70%"]],
+      tip:"In Settings → Controls → Custom HUD, move the fire button to the top-left corner where your left index finger rests. Give it 3–4 days — it feels strange at first, then your headshot rate jumps.",
+      buttons:[
+        ["FIRE",10,25,15,"fire"],["SCOPE",24,13,10,""],["MAP",40,12,8,""],["HEAL",34,26,9,""],
+        ["",17,72,20,"joy"],["BOMB",57,16,9,""],["GLOO",68,31,10,""],["JUMP",92,40,12,""],
+        ["CROUCH",75,84,10,""],["PRONE",62,88,9,""],["GUN",46,88,9,""]
+      ]
+    },
+    "4": {
+      title:"4-Finger Claw HUD — pro setup",
+      caption:"4-finger claw layout: both index fingers work the top buttons, both thumbs move and aim.",
+      desc:"What most pro players use. You can move, aim, shoot, jump and crouch all at the same time, which wins close fights. It needs 1–2 weeks of practice, so only switch if you play seriously.",
+      roles:["Left index — fire + jump","Left thumb — move","Right index — scope + crouch","Right thumb — aim"],
+      specs:[["Fire button (top-left)","40–46%"],["Jump button (top-left)","55–65%"],["Scope button (top-right)","55–65%"],["Crouch button (top-right)","50–60%"],["Gloo Wall button","55–65%"],["Button transparency","40–60%"]],
+      tip:"In Settings → Controls → Custom HUD, place fire and jump at the top-left, scope and crouch at the top-right. Practise in training mode first — your fingers will miss buttons for a few days, and that is normal.",
+      buttons:[
+        ["FIRE",10,26,14,"fire"],["JUMP",24,13,11,""],["MAP",40,12,8,""],["HEAL",34,27,9,""],
+        ["",16,72,20,"joy"],["BOMB",58,15,9,""],["SCOPE",91,16,11,""],["CROUCH",78,33,10,""],
+        ["GLOO",66,55,10,""],["PRONE",63,88,9,""],["GUN",47,88,9,""]
+      ]
+    }
+  };
+  var hudSetup = ["2","3","4"].indexOf(PREFS.hud) !== -1 ? PREFS.hud : fingers;
+  setSeg("hudSeg","data-hud",hudSetup);
+  segWire("hudSeg","data-hud",function(v){ hudSetup=v; savePrefs({hud:v}); renderHud(); });
+  function hudText(){
+    var h = HUD[hudSetup];
+    var lines = ["🎮 SensiWala — " + h.title];
+    h.specs.forEach(function(sp){ lines.push(sp[0] + ": " + sp[1]); });
+    lines.push("Roles: " + h.roles.join(" · "));
+    return lines.join("\n");
+  }
+  function renderHud(){
+    var h = HUD[hudSetup];
+    var html = '<svg class="hud-cross" viewBox="0 0 44 44" aria-hidden="true">' +
+      '<circle cx="22" cy="22" r="12" fill="none" stroke="#ffffff" stroke-width="2.5"/>' +
+      '<path d="M22 2v11M22 31v11M2 22h11M31 22h11" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>' +
+      '<circle cx="22" cy="22" r="2.4" fill="#ffffff"/></svg>';
+    h.buttons.forEach(function(b){
+      html += '<span class="hud-btn ' + b[4] + '" style="left:' + b[1] + '%;top:' + b[2] +
+              '%;width:' + b[3] + '%;aspect-ratio:1">' + b[0] + '</span>';
+    });
+    var phone = $("hudPhone");
+    phone.innerHTML = html;
+    phone.setAttribute("aria-label", h.caption);
+    $("hudCaption").textContent = h.caption;
+    $("hudTitle").textContent = h.title;
+    $("hudDesc").textContent = h.desc;
+    $("hudTip").textContent = h.tip;
+    $("hudSpecs").innerHTML = h.specs.map(function(sp){
+      return "<li><span>" + sp[0] + "</span><b>" + sp[1] + "</b></li>";
+    }).join("");
+    $("hudRoles").innerHTML = h.roles.map(function(r){
+      return '<span class="chip">' + r + "</span>";
+    }).join("");
+    setShare("shareHud", hudText());
+  }
+  $("copyHud").addEventListener("click", function(){
+    copyText(hudText(), "HUD layout copied ✓");
+  });
+  renderHud();
+
+  /* ---------- 3. name generator ---------- */
+  var nameStyle = "pro", lastStyledNames = [];
+  if (["pro","dark","attitude","royal"].indexOf(PREFS.nameStyle) !== -1) nameStyle = PREFS.nameStyle;
+  setSeg("nameStyleSeg","data-nstyle",nameStyle);
+  segWire("nameStyleSeg","data-nstyle",function(v){ nameStyle=v; savePrefs({nameStyle:v}); });
+
+  var SMALL = {a:"ᴀ",b:"ʙ",c:"ᴄ",d:"ᴅ",e:"ᴇ",f:"ғ",g:"ɢ",h:"ʜ",i:"ɪ",j:"ᴊ",k:"ᴋ",l:"ʟ",m:"ᴍ",n:"ɴ",o:"ᴏ",p:"ᴘ",q:"ǫ",r:"ʀ",s:"ꜱ",t:"ᴛ",u:"ᴜ",v:"ᴠ",w:"ᴡ",x:"x",y:"ʏ",z:"ᴢ"};
+  function smallCaps(s){
+    return s.split("").map(function(c){
+      var l = c.toLowerCase();
+      return SMALL[l] || c;
+    }).join("");
+  }
+  function spaced(s){ return s.split("").join(" "); }
+  /* Decorations add symbols only — the only letters in a result are the
+     visitor's own name, so nothing like a preset word is ever appended. */
+  var DECOR = {
+    pro: [
+      function(n){ return "꧁༒ " + n + " ༒꧂"; },
+      function(n){ return "★彡 " + n + " 彡★"; },
+      function(n){ return "么" + n + "么"; },
+      function(n){ return "『" + n + "』"; },
+      function(n){ return "⚡" + n + "⚡"; },
+      function(n){ return "꧁" + n + "꧂"; },
+      function(n){ return "亗 " + n + " 亗"; },
+      function(n){ return "〄 " + n; },
+      function(n){ return n + " ×͜×"; },
+      function(n){ return "◢ " + n + " ◣"; },
+      function(n){ return "〆" + n + "〆"; },
+      function(n){ return "• " + n + " •"; }
+    ],
+    dark: [
+      function(n){ return "☠ " + n + " ☠"; },
+      function(n){ return "†" + n + "†"; },
+      function(n){ return "꧁☬ " + n + " ☬꧂"; },
+      function(n){ return "◤" + n + "◥"; },
+      function(n){ return "🖤" + n; },
+      function(n){ return "乂" + n + "乂"; },
+      function(n){ return "⛧ " + n + " ⛧"; },
+      function(n){ return "☬" + n + "☬"; },
+      function(n){ return "☾ " + n + " ☽"; },
+      function(n){ return "♠ " + n + " ♠"; },
+      function(n){ return "✞ " + n + " ✞"; },
+      function(n){ return "† " + spaced(n.toUpperCase()) + " †"; }
+    ],
+    attitude: [
+      function(n){ return "😎 " + n; },
+      function(n){ return "🔥" + n + "🔥"; },
+      function(n){ return "★" + n + "★"; },
+      function(n){ return "👑 " + n; },
+      function(n){ return "⚔ " + n + " ⚔"; },
+      function(n){ return "💥 " + n + " 💥"; },
+      function(n){ return "✪ " + n + " ✪"; },
+      function(n){ return "〄" + n + "〄"; },
+      function(n){ return "『 " + n + " 』"; },
+      function(n){ return "♞ " + n + " ♞"; },
+      function(n){ return "💯 " + n; },
+      function(n){ return "🚀 " + n; }
+    ],
+    royal: [
+      function(n){ return "♛ " + n + " ♛"; },
+      function(n){ return "꧁👑 " + n + " 👑꧂"; },
+      function(n){ return "✦ " + n + " ✦"; },
+      function(n){ return "『♚" + n + "』"; },
+      function(n){ return "⚜ " + n + " ⚜"; },
+      function(n){ return "꧁༺" + n + "༻꧂"; },
+      function(n){ return "♜ " + n; },
+      function(n){ return "✧" + n + "✧"; },
+      function(n){ return "♕ " + n + " ♕"; },
+      function(n){ return "❖ " + n + " ❖"; },
+      function(n){ return "⟡ " + n + " ⟡"; },
+      function(n){ return "♔ " + spaced(n) + " ♔"; }
+    ]
+  };
+  function genNames(){
+    var raw = $("nameInput").value.trim().replace(/\s+/g," ");
+    if (!raw){
+      toast("Type your name first ✍️");
+      $("nameInput").focus();
+      return;
+    }
+    var variants = [raw, smallCaps(raw), raw.toUpperCase()];
+    var fns = DECOR[nameStyle];
+    lastStyledNames = [];
+    var html = '<div class="name-list">';
+    for (var i=0;i<12;i++){
+      var styled = fns[i](variants[i % variants.length]);
+      lastStyledNames.push(styled);
+      html += '<div class="name-item"><span class="txt">' + escapeHtml(styled) + '</span>' +
+              '<button type="button" class="copy-btn" data-copy="' + escapeAttr(styled) + '">Copy</button></div>';
+    }
+    html += "</div>";
+    html += '<div class="result-actions">' +
+            '<button class="btn btn-ghost" id="copyAllNames" type="button">Copy all 12 names</button>' +
+            '<a class="btn btn-wa" id="shareNames" target="_blank" rel="noopener" href="' +
+            escapeAttr(waHref(namesText())) + '">Share on WhatsApp</a></div>';
+    $("nameResults").innerHTML = html;
+    $("nameResults").querySelectorAll("[data-copy]").forEach(function(b){
+      b.addEventListener("click", function(){ copyText(b.getAttribute("data-copy"), "Name copied ✓"); });
+    });
+    $("copyAllNames").addEventListener("click", function(){
+      copyText(namesText(), "All names copied ✓");
+    });
+  }
+  function namesText(){
+    return "✨ My stylish gaming names from SensiWala:\n" + lastStyledNames.join("\n");
+  }
+  function escapeHtml(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function escapeAttr(s){ return escapeHtml(s).replace(/"/g,"&quot;"); }
+  $("genNames").addEventListener("click", genNames);
+  $("nameInput").addEventListener("keydown", function(e){ if (e.key === "Enter") genNames(); });
+
+
+  /* ---------- 4. challenge generator ---------- */
+  var game = "ff", diff = "easy", lastChallenge = "";
+  var GAME_LABEL = {ff:"Free Fire", pubg:"PUBG / BGMI", football:"Football game", any:"Any game"};
+  var DIFF_LABEL = {easy:"Easy", medium:"Medium", hard:"Hard"};
+  var STARS = {easy:"★☆☆", medium:"★★☆", hard:"★★★"};
+  if (["ff","pubg","football","any"].indexOf(PREFS.game) !== -1) game = PREFS.game;
+  if (["easy","medium","hard"].indexOf(PREFS.diff) !== -1) diff = PREFS.diff;
+  setSeg("gameSeg","data-game",game);
+  setSeg("diffSeg","data-diff",diff);
+  segWire("gameSeg","data-game",function(v){ game=v; savePrefs({game:v}); });
+  segWire("diffSeg","data-diff",function(v){ diff=v; savePrefs({diff:v}); });
+
+  var CHALLENGES = {
+    ff: {
+      easy: [
+        "Finish in the top 10 in one match using only an SMG",
+        "Land at Clock Tower and survive for 3 minutes",
+        "Land 5 headshots in one match",
+        "Get a kill using only a shotgun",
+        "Play a whole match without a vehicle and finish in the top 5",
+        "Revive a teammate and try to win the match"
+      ],
+      medium: [
+        "Get 3 kills using only the M1887 shotgun",
+        "Start at Factory in Bermuda and try to get a Booyah",
+        "Get 8 kills in one match, no snipers allowed",
+        "Get your first kill with a pistol only, then use anything",
+        "Finish in the top 3 without using a Gloo Wall",
+        "Change your weapon after every kill — target: 5 kills"
+      ],
+      hard: [
+        "Get at least 6 kills in Solo vs Squad",
+        "Get a kill using only melee / a katana",
+        "Get a Booyah without medkits or inhalers",
+        "Get a kill in every zone — target: 10 kills",
+        "Get 4 kills with the AWM only, even at close range",
+        "Get 3 kills within 60 seconds of landing"
+      ]
+    },
+    pubg: {
+      easy: [
+        "Land in Pochinki and survive for 2 minutes",
+        "Get 3 kills in one match",
+        "Use only one weapon for the whole match",
+        "Drive a vehicle to the other side of the zone",
+        "Revive a teammate and finish in the top 10",
+        "Get a kill with a Kar98 or M24"
+      ],
+      medium: [
+        "Get 4 kills at a hot drop and get out alive",
+        "Get 3 kills using only a shotgun",
+        "Get 3 kills without a scope (iron sights only)",
+        "Set a target of 7 kills in one match",
+        "Loot an air drop and go for the chicken dinner",
+        "Play the whole match with an SMG only — target: top 5"
+      ],
+      hard: [
+        "Get 8 kills in Solo vs Squad",
+        "Get 2 kills using only a pistol",
+        "Finish in the top 3 without a helmet or vest",
+        "Get every kill with a different weapon — target: 6 kills",
+        "Camp a bridge and get 3 kills",
+        "Win a chicken dinner using only a bolt-action sniper"
+      ]
+    },
+    football: {
+      easy: [
+        "Score a hat-trick in one match",
+        "Score a goal using only headers",
+        "Come back from 2-0 down and win the match",
+        "Win a match without committing a foul",
+        "Try to score a goal with your goalkeeper",
+        "Win a match by a margin of 3 goals"
+      ],
+      medium: [
+        "Score only long shots (from outside the box) — target: 2 goals",
+        "Have one player score every goal — a hat-trick is a must",
+        "Win a match without pressing the sprint button",
+        "Score 5 goals and concede none",
+        "Score 2 goals with your weak foot",
+        "Score the winning goal in the last 10 minutes"
+      ],
+      hard: [
+        "Take the weakest team and beat the strongest team",
+        "Score with a bicycle kick or a rabona",
+        "Win a match 10-0 without conceding",
+        "Attack only with through balls and score 4 goals",
+        "Win the match even after a red card leaves you a player down",
+        "Have every goal scored by a different player — 5 different scorers"
+      ]
+    },
+    any: {
+      easy: [
+        "Try a new game mode today that you have never played",
+        "Team up with a friend and win a match",
+        "Make a 30-second clip of your best gameplay",
+        "Play 3 matches without getting angry — smile even if you lose",
+        "Teach a new friend how to play the game",
+        "Break your old record, even by one point"
+      ],
+      medium: [
+        "Win 3 matches in one hour",
+        "Pick your character with your eyes closed and win with them",
+        "Play one match with one hand and finish in the top half",
+        "Challenge a friend — the loser buys the tea",
+        "Play without sound and still win",
+        "Use a different strategy in every match — 3 matches, 3 approaches"
+      ],
+      hard: [
+        "Win 5 matches in a row, no losses",
+        "Win on the hardest difficulty",
+        "Play one match with the screen rotated upside down",
+        "Raise your rank by one level in a single day",
+        "Win without using any power-ups or special abilities",
+        "Take a live challenge in front of your friends — if you lose, tea for everyone"
+      ]
+    }
+  };
+  function genChallenge(){
+    var pool = CHALLENGES[game][diff];
+    var next = pick(pool);
+    if (pool.length > 1){
+      while (next === lastChallenge) next = pick(pool);
+    }
+    lastChallenge = next;
+    $("chalText").textContent = next;
+    $("chalStars").textContent = STARS[diff];
+    $("chalMeta").textContent = GAME_LABEL[game] + " · " + DIFF_LABEL[diff];
+    setShare("shareChallenge", challengeText());
+  }
+  function challengeText(){
+    return "🎮 SensiWala Challenge (" + GAME_LABEL[game] + " · " + DIFF_LABEL[diff] + ")\n" + lastChallenge +
+           "\nCan you complete it before me?";
+  }
+  $("genChallenge").addEventListener("click", genChallenge);
+  $("copyChallenge").addEventListener("click", function(){
+    if (!lastChallenge){ genChallenge(); }
+    copyText(challengeText(), "Challenge copied — send it to your friends ✓");
+  });
+  genChallenge();
+  /* ---------- 5. gun-wise sensitivity ---------- */
+  var GUN_CATS = {
+    shotgun:{label:"Shotgun", profile:[190,184,174,158,102,172], fireAdj:4,
+      use:"Close-range one-tap weapon. High General and Red Dot so a short, fast drag snaps straight to the head.",
+      scope:"Red Dot or no scope",
+      tip:"Start your drag on the fire button and pull straight up in one fast motion — don't tap. If shots fly over the head, lower General by 5."},
+    smg:{label:"SMG", profile:[188,182,173,160,108,176], fireAdj:2,
+      use:"Fast close-to-mid range spray weapon. High sensitivity keeps your drag on target while you strafe.",
+      scope:"Red Dot",
+      tip:"Drag up smoothly while spraying and keep moving side to side. A slightly bigger fire button makes SMG drags much more consistent."},
+    ar:{label:"Assault Rifle", profile:[186,180,172,164,118,165], fireAdj:0,
+      use:"All-round rifle for mid-range fights. Balanced values so burst drags land on the head without shaking off target.",
+      scope:"2x Scope",
+      tip:"Use short bursts and drag up gently — AR recoil already climbs, so your drag only needs to guide it. Full-spray drags overshoot."},
+    sniper:{label:"Sniper / Marksman", profile:[158,150,148,142,128,140], fireAdj:-2,
+      use:"Long-range precision weapon. Lower, steadier scope sensitivity so your crosshair doesn't slide past the head.",
+      scope:"4x / 8x Scope",
+      tip:"Aim with small, slow movements and let the crosshair settle on the head before firing. Quick-scope drags need practice — start in training mode."},
+    pistol:{label:"Pistol", profile:[188,182,172,156,98,174], fireAdj:3,
+      use:"Fast sidearm for early fights and one-tap plays. Very high General for instant drag headshots.",
+      scope:"Red Dot or no scope",
+      tip:"One clean drag per shot — don't spam. Wait a split second between shots so each drag starts from the chest and ends on the head."},
+    lmg:{label:"LMG", profile:[172,168,160,152,112,150], fireAdj:0,
+      use:"Heavy spray weapon with strong recoil. Lower sensitivity keeps long sprays under control.",
+      scope:"2x Scope",
+      tip:"Crouch or go prone for long sprays and pull down slightly against the recoil. LMGs punish fast drags — slow and steady wins."},
+    special:{label:"Special", profile:[180,174,166,156,116,160], fireAdj:1,
+      use:"Special weapon with its own play style. Balanced-high values that suit both drag shots and careful aiming.",
+      scope:"Red Dot / 2x Scope",
+      tip:"Practise this weapon's bullet speed in the training ground first — special weapons feel different from normal guns, and timing beats raw sensitivity."}
+  };
+  var GUNS = [];
+  function addGuns(cat, list){
+    list.split("|").forEach(function(n){ GUNS.push({name:n.trim(), cat:cat}); });
+  }
+  addGuns("shotgun","M1887|M1014|MAG-7|SPAS12|M590|Trogon|Charge Buster");
+  addGuns("smg","MP40|MP5|UMP|P90|Thompson|MAC10|Bizon|Vector|Mini Uzi|CG15");
+  addGuns("ar","AK47|M4A1|SCAR|Groza|XM8|AN94|FAMAS|AUG|AC80|G36|PARAFAL|M14");
+  addGuns("sniper","AWM|Kar98K|M82B|SVD|SKS|Woodpecker|VSS");
+  addGuns("pistol","Desert Eagle|G18|M500|M1873|USP|Treatment Gun|Hand Cannon");
+  addGuns("lmg","M60|M249|Kord");
+  addGuns("special","Crossbow|RGS-50|M79");
+  var GUN_TWEAK = {
+    "M1887":6,"Charge Buster":4,"MP40":4,"Vector":3,"Desert Eagle":5,"Woodpecker":3,
+    "AWM":-3,"Kar98K":-2,"AK47":-2,"Groza":2,"Crossbow":-4,"Treatment Gun":-2,"M249":-3
+  };
+  var GUN_TIP = {
+    "M1887":"The M1887 one-tap: get close, aim at the chest, then drag up fast in one motion. If you drag too early the shot hits the body — drag as you fire.",
+    "MP40":"MP40 rewards aggression: rush in, jump, and drag up while spraying. Keep the fire button big so your thumb never slips off during the drag.",
+    "AWM":"With the AWM, patience is everything. Pre-aim at head height around corners so you only need a tiny adjustment before the shot.",
+    "Desert Eagle":"Desert Eagle one-taps need a calm drag: chest aim, smooth pull up, one shot. Spamming kills your accuracy — reset your aim between shots.",
+    "Woodpecker":"The Woodpecker is a marksman rifle — tap-fire with a small upward drag each shot. It shreds helmets when your drags stay at head level.",
+    "Charge Buster":"Charge Buster hits hardest fully charged: hold, aim slightly above the chest, release and drag up together for the one-shot knock.",
+    "Crossbow":"Crossbow bolts drop over distance, so aim a little above the head at range and lead moving targets. Practise the drop in training mode.",
+    "Treatment Gun":"The Treatment Gun heals teammates from range — use the steady settings to land heal shots on moving squadmates, not just enemies."
+  };
+  var GUN_STYLE_ADJ = {
+    headshot:[5,5,3,2,0,3], balanced:[0,0,0,0,0,0],
+    rush:[9,8,5,2,0,10], control:[-7,-6,-5,-4,-3,-5]
+  };
+  var gunCat = "all", gunStyle = "headshot", gunFingers = fingers, gunVariation = 0;
+  var selectedGun = GUNS[0], currentGun = null, gunReady = false;
+  if (["headshot","balanced","rush","control"].indexOf(PREFS.gunStyle) !== -1) gunStyle = PREFS.gunStyle;
+  if (["2","3","4"].indexOf(PREFS.gunFingers) !== -1) gunFingers = PREFS.gunFingers;
+  GUNS.forEach(function(g){ if (g.name === PREFS.gun) selectedGun = g; });
+  setSeg("gunStyleSeg","data-gstyle",gunStyle);
+  setSeg("gunFingerSeg","data-gfinger",gunFingers);
+  segWire("gunCatSeg","data-gcat",function(v){ gunCat=v; renderGunList(); });
+  segWire("gunStyleSeg","data-gstyle",function(v){ gunStyle=v; gunVariation=0; savePrefs({gunStyle:v}); renderGun(); });
+  segWire("gunFingerSeg","data-gfinger",function(v){ gunFingers=v; savePrefs({gunFingers:v}); renderGun(); });
+
+  function gunHash(name){
+    var h = 0;
+    for (var i=0;i<name.length;i++) h = (h*31 + name.charCodeAt(i)) % 997;
+    return (h % 7) - 3;
+  }
+  function computeGun(){
+    var cat = GUN_CATS[selectedGun.cat];
+    var adj = DEVICE_ADJ[selectedPhone.tier];
+    var tweak = (GUN_TWEAK[selectedGun.name] || 0) + gunHash(selectedGun.name);
+    var out = {};
+    ROWS.forEach(function(r,i){
+      var wobble = gunVariation ? ((gunVariation*(i+4)*7) % 11) - 5 : 0;
+      out[r[0]] = Math.max(60, Math.min(200,
+        cat.profile[i] + GUN_STYLE_ADJ[gunStyle][i] + adj + tweak + wobble));
+    });
+    var base = {"2":[52,58],"3":[46,52],"4":[40,46]}[gunFingers];
+    out.fire = (base[0]+cat.fireAdj) + "–" + (base[1]+cat.fireAdj) + "%";
+    out.scope = cat.scope;
+    return out;
+  }
+  function renderGun(){
+    currentGun = computeGun();
+    var cat = GUN_CATS[selectedGun.cat];
+    var html = '<div class="gun-head"><h3>' + escapeHtml(selectedGun.name) + '</h3>' +
+               '<span class="gun-tag">' + cat.label + '</span></div>' +
+               '<p class="gun-use">' + cat.use + '</p>' +
+               '<div class="sensi-for">Tuned for <b>' + escapeHtml(selectedPhone.name) + '</b> · ' +
+               gunStyle.charAt(0).toUpperCase() + gunStyle.slice(1) + ' style · ' + gunFingers + ' finger</div>';
+    ROWS.forEach(function(r){
+      var v = currentGun[r[0]];
+      html += '<div class="sensi-row"><span class="name">'+r[1]+'</span>' +
+              '<span class="bar"><i data-w="'+(v/2)+'"></i></span>' +
+              '<span class="val">'+v+'</span></div>';
+    });
+    html += '<div class="extra-grid">' +
+            '<div class="extra"><div class="k">Fire button size</div><div class="v">'+currentGun.fire+'</div></div>' +
+            '<div class="extra"><div class="k">Best scope</div><div class="v" style="font-size:1.1rem">'+currentGun.scope+'</div></div></div>';
+    html += '<div class="hud-tip"><b>Drag tip — ' + escapeHtml(selectedGun.name) + '</b>' +
+            escapeHtml(GUN_TIP[selectedGun.name] || cat.tip) + '</div>';
+    $("gunResult").innerHTML = html;
+    setShare("shareGun", gunText());
+    requestAnimationFrame(function(){
+      document.querySelectorAll("#gunResult .bar i").forEach(function(el){
+        el.style.width = el.getAttribute("data-w") + "%";
+      });
+    });
+    document.querySelectorAll("#gunList .gun-item").forEach(function(el){
+      el.setAttribute("aria-pressed", el.getAttribute("data-gun") === selectedGun.name ? "true" : "false");
+    });
+  }
+  function gunText(){
+    if (!currentGun) currentGun = computeGun();
+    var lines = ["🔫 SensiWala — " + selectedGun.name + " Sensitivity (" + GUN_CATS[selectedGun.cat].label + ")",
+                 "Phone: " + selectedPhone.name];
+    ROWS.forEach(function(r){ lines.push(r[1] + ": " + currentGun[r[0]]); });
+    lines.push("Fire Button: " + currentGun.fire);
+    lines.push("Best Scope: " + currentGun.scope);
+    return lines.join("\n");
+  }
+  function renderGunList(){
+    var q = $("gunSearch").value.toLowerCase().replace(/[^a-z0-9]+/g,"").trim();
+    var html = "", shown = 0;
+    GUNS.forEach(function(g){
+      if (gunCat !== "all" && g.cat !== gunCat) return;
+      if (q && g.name.toLowerCase().replace(/[^a-z0-9]+/g,"").indexOf(q) === -1) return;
+      html += '<button type="button" class="gun-item" data-gun="' + escapeAttr(g.name) +
+              '" aria-pressed="' + (g === selectedGun) + '">' +
+              '<span class="g-name">' + escapeHtml(g.name) + '</span>' +
+              '<span class="g-cat">' + GUN_CATS[g.cat].label + '</span></button>';
+      shown++;
+    });
+    if (!shown){
+      html = '<div class="gun-empty">No gun matches that search.<br/>Try “M1887”, “MP40” or “AWM”.</div>';
+    }
+    $("gunList").innerHTML = html;
+    $("gunCount").textContent = shown + " of " + GUNS.length + " guns shown — tap your gun to get its settings.";
+  }
+  $("gunSearch").addEventListener("input", renderGunList);
+  $("gunList").addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest("[data-gun]") : null;
+    if (!btn) return;
+    var name = btn.getAttribute("data-gun");
+    GUNS.forEach(function(g){ if (g.name === name) selectedGun = g; });
+    gunVariation = 0;
+    savePrefs({gun:selectedGun.name});
+    renderGun();
+    toast(selectedGun.name + " settings ready 🔫");
+    if (window.innerWidth <= 820){
+      setTimeout(function(){ $("gunResult").scrollIntoView({block:"start"}); }, 60);
+    }
+  });
+  $("copyGun").addEventListener("click", function(){
+    copyText(gunText(), selectedGun.name + " settings copied ✓");
+  });
+  $("varyGun").addEventListener("click", function(){
+    gunVariation += 1; renderGun();
+    toast("Variation " + (gunVariation+1) + " — keep whichever suits you");
+  });
+  renderGunList();
+  renderGun();
+  gunReady = true;
+
+  /* ---------- 6. aim trainer ---------- */
+  var AIM_DIFF = {
+    easy:  {label:"Easy",   size:68, expire:1500},
+    normal:{label:"Normal", size:56, expire:1100},
+    pro:   {label:"Pro",    size:44, expire:800}
+  };
+  var AIM_SECONDS = 30;
+  var aimDiff = "easy";
+  if (["easy","normal","pro"].indexOf(PREFS.aimDiff) !== -1) aimDiff = PREFS.aimDiff;
+  setSeg("aimDiffSeg","data-adiff",aimDiff);
+  var aimBest = (PREFS.aimBest && typeof PREFS.aimBest === "object") ? PREFS.aimBest : {};
+  var aimPlaying = false, aimScore = 0, aimHits = 0, aimShots = 0, aimStreak = 0, aimBestStreak = 0;
+  var aimEndAt = 0, aimTimer = null, aimExpireTimer = null, aimSpawnAt = 0, aimTarget = null, aimLastScore = 0;
+  var aimArena = $("aimArena"), aimOverlay = $("aimOverlay");
+
+  function aimAccuracy(){
+    return aimShots ? Math.round((aimHits / aimShots) * 100) : null;
+  }
+  function aimText(){
+    var acc = aimAccuracy();
+    var lines = ["🎯 My SensiWala Aim Trainer score (" + AIM_DIFF[aimDiff].label + ", " + AIM_SECONDS + "s)"];
+    if (aimLastScore || aimHits){
+      lines.push("Score: " + (aimPlaying ? aimScore : aimLastScore));
+      lines.push("Targets hit: " + aimHits + (acc !== null ? " · Accuracy: " + acc + "%" : ""));
+      lines.push("Can you beat my aim?");
+    } else {
+      lines.push("How fast is your aim? Try the 30-second aim trainer.");
+    }
+    return lines.join("\n");
+  }
+  function updateAimShare(){ setShare("shareAim", aimText()); }
+  function renderAimStats(){
+    $("aimScore").textContent = aimScore;
+    $("aimHits").textContent = aimHits;
+    var acc = aimAccuracy();
+    $("aimAccuracy").textContent = acc === null ? "—" : acc + "%";
+    $("aimBest").textContent = aimBest[aimDiff] ? aimBest[aimDiff] : "—";
+    $("aimStreak").textContent = "Streak " + aimStreak;
+  }
+  function aimRemoveTarget(){
+    if (aimTarget && aimTarget.parentNode) aimTarget.parentNode.removeChild(aimTarget);
+    aimTarget = null;
+    clearTimeout(aimExpireTimer);
+  }
+  function aimSpawn(){
+    if (!aimPlaying) return;
+    aimRemoveTarget();
+    var cfg = AIM_DIFF[aimDiff];
+    var shrink = Math.min(14, Math.floor(aimHits / 6) * 2);
+    var size = Math.max(34, cfg.size - shrink);
+    var w = aimArena.clientWidth, h = aimArena.clientHeight;
+    var padPx = size / 2 + 8;
+    var x = padPx + Math.random() * Math.max(10, w - padPx * 2);
+    var y = padPx + Math.random() * Math.max(10, h - padPx * 2);
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "aim-target pop";
+    btn.setAttribute("aria-label", "Target — tap it");
+    btn.style.width = size + "px";
+    btn.style.height = size + "px";
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+    btn.addEventListener("pointerdown", function(e){
+      e.preventDefault(); e.stopPropagation();
+      aimHit();
+    });
+    btn.addEventListener("keydown", function(e){
+      if ((e.key === "Enter" || e.key === " ") && !e.repeat){ e.preventDefault(); aimHit(); }
+    });
+    aimArena.appendChild(btn);
+    aimTarget = btn;
+    aimSpawnAt = performance.now();
+    aimExpireTimer = setTimeout(function(){
+      if (!aimPlaying) return;
+      aimStreak = 0;
+      renderAimStats();
+      aimSpawn();
+    }, cfg.expire);
+  }
+  function aimHit(){
+    if (!aimPlaying || !aimTarget) return;
+    var cfg = AIM_DIFF[aimDiff];
+    var reaction = performance.now() - aimSpawnAt;
+    aimShots++; aimHits++; aimStreak++;
+    if (aimStreak > aimBestStreak) aimBestStreak = aimStreak;
+    var speedBonus = Math.max(0, Math.round((1 - reaction / cfg.expire) * 50));
+    aimScore += 100 + speedBonus + Math.min(50, aimStreak * 5);
+    renderAimStats();
+    aimSpawn();
+  }
+  function aimMissMark(e){
+    var r = aimArena.getBoundingClientRect();
+    var mark = document.createElement("span");
+    mark.className = "aim-miss";
+    mark.style.left = (e.clientX - r.left) + "px";
+    mark.style.top = (e.clientY - r.top) + "px";
+    aimArena.appendChild(mark);
+    setTimeout(function(){ if (mark.parentNode) mark.parentNode.removeChild(mark); }, 380);
+  }
+  aimArena.addEventListener("pointerdown", function(e){
+    if (!aimPlaying) return;
+    aimShots++;
+    aimStreak = 0;
+    aimMissMark(e);
+    renderAimStats();
+  });
+  function aimVerdict(score){
+    if (score >= 4200) return "Pro level aim!";
+    if (score >= 3200) return "Headshot machine!";
+    if (score >= 2200) return "Sharp aim!";
+    if (score >= 1200) return "Good start — keep going!";
+    return "Warming up — try again!";
+  }
+  function aimFinish(){
+    aimPlaying = false;
+    clearInterval(aimTimer);
+    aimRemoveTarget();
+    aimLastScore = aimScore;
+    var isBest = !aimBest[aimDiff] || aimScore > aimBest[aimDiff];
+    if (isBest){
+      aimBest[aimDiff] = aimScore;
+      savePrefs({aimBest:aimBest});
+    }
+    $("aimTime").textContent = "0.0s";
+    $("aimBar").style.width = "0%";
+    var acc = aimAccuracy();
+    $("aimOverlayBig").textContent = aimScore + " points";
+    $("aimOverlaySmall").textContent = aimVerdict(aimScore) + " " + aimHits + " targets hit" +
+      (acc !== null ? ", " + acc + "% accuracy" : "") + ", best streak " + aimBestStreak + "." +
+      (isBest && aimScore > 0 ? " New best score on " + AIM_DIFF[aimDiff].label + "!" : "");
+    $("aimStart").textContent = "Play again";
+    aimOverlay.hidden = false;
+    renderAimStats();
+    updateAimShare();
+  }
+  function aimStart(){
+    aimPlaying = true;
+    aimScore = 0; aimHits = 0; aimShots = 0; aimStreak = 0; aimBestStreak = 0; aimLastScore = 0;
+    aimOverlay.hidden = true;
+    aimEndAt = performance.now() + AIM_SECONDS * 1000;
+    $("aimTime").textContent = AIM_SECONDS.toFixed(1) + "s";
+    $("aimBar").style.width = "100%";
+    renderAimStats();
+    clearInterval(aimTimer);
+    aimTimer = setInterval(function(){
+      var left = Math.max(0, aimEndAt - performance.now());
+      $("aimTime").textContent = (left / 1000).toFixed(1) + "s";
+      $("aimBar").style.width = (left / (AIM_SECONDS * 10)) + "%";
+      if (left <= 0) aimFinish();
+    }, 100);
+    aimSpawn();
+  }
+  $("aimStart").addEventListener("click", aimStart);
+  segWire("aimDiffSeg","data-adiff",function(v){
+    if (aimPlaying){ aimPlaying = false; clearInterval(aimTimer); aimRemoveTarget(); }
+    aimDiff = v; savePrefs({aimDiff:v});
+    aimScore = 0; aimHits = 0; aimShots = 0; aimStreak = 0; aimLastScore = 0;
+    $("aimOverlayBig").textContent = "Ready to aim?";
+    $("aimOverlaySmall").textContent = AIM_DIFF[v].label + " mode — tap every target before it vanishes. Misses break your streak and hurt your accuracy.";
+    $("aimStart").textContent = "Start 30-second round";
+    aimOverlay.hidden = false;
+    $("aimTime").textContent = AIM_SECONDS.toFixed(1) + "s";
+    $("aimBar").style.width = "100%";
+    renderAimStats();
+    updateAimShare();
+  });
+  $("copyAim").addEventListener("click", function(){
+    if (!aimLastScore && !aimHits){ toast("Play a round first, then copy your score 🎯"); return; }
+    copyText(aimText(), "Aim score copied ✓");
+  });
+  renderAimStats();
+  updateAimShare();
+
+  /* ---------- 7. reaction time & CPS test ---------- */
+  var reactionState = "idle", reactionTimer = null, reactionReadyAt = 0;
+  var reactionScores = [], cpsBest = 0, lastCps = 0;
+  var cpsState = "idle", cpsClicks = 0, cpsStartAt = 0, cpsInterval = null, cpsTimeout = null;
+  var CPS_SECONDS = 5;
+
+  function testText(){
+    var lines = ["⚡ My SensiWala speed test"];
+    if (reactionScores.length){
+      lines.push("Reaction time: " + Math.min.apply(null, reactionScores) + " ms (best)");
+    }
+    if (lastCps) lines.push("Click speed: " + lastCps.toFixed(1) + " CPS");
+    if (lines.length === 1) lines.push("How fast are your fingers? Try the reaction & CPS test.");
+    else lines.push("Can you beat my score?");
+    return lines.join("\n");
+  }
+  function updateTestShare(){ setShare("shareTest", testText()); }
+
+  function reactionShow(big, small, cls){
+    var padEl = $("reactionPad");
+    padEl.className = "test-pad" + (cls ? " " + cls : "");
+    $("reactionBig").textContent = big;
+    $("reactionSmall").textContent = small;
+  }
+  function reactionTap(){
+    if (reactionState === "waiting"){
+      clearTimeout(reactionTimer);
+      reactionState = "idle";
+      reactionShow("Too soon!", "Wait for the box to turn white. Tap to try again.", "done");
+      return;
+    }
+    if (reactionState === "ready"){
+      var ms = Math.round(performance.now() - reactionReadyAt);
+      reactionState = "idle";
+      reactionScores.push(ms);
+      var best = Math.min.apply(null, reactionScores);
+      var avg = Math.round(reactionScores.reduce(function(a,b){ return a+b; },0) / reactionScores.length);
+      $("reactionLast").textContent = ms + " ms";
+      $("reactionBest").textContent = best + " ms";
+      $("reactionAvg").textContent = avg + " ms";
+      var verdict = ms < 200 ? "Pro level! Tap to go again." :
+                    ms < 260 ? "Very fast. Tap to go again." :
+                    ms < 340 ? "Good speed. Tap to go again." :
+                               "Keep practising. Tap to go again.";
+      reactionShow(ms + " ms", verdict, "done");
+      updateTestShare();
+      return;
+    }
+    reactionState = "waiting";
+    reactionShow("Wait for white…", "Tap the moment the box turns white.", "waiting");
+    reactionTimer = setTimeout(function(){
+      reactionState = "ready";
+      reactionReadyAt = performance.now();
+      reactionShow("TAP!", "Now!", "ready");
+    }, 1200 + Math.random() * 2300);
+  }
+  $("reactionPad").addEventListener("pointerdown", function(e){ e.preventDefault(); reactionTap(); });
+  $("reactionPad").addEventListener("keydown", function(e){
+    if ((e.key === "Enter" || e.key === " ") && !e.repeat){ e.preventDefault(); reactionTap(); }
+  });
+
+  function cpsShow(big, small, cls){
+    var padEl = $("cpsPad");
+    padEl.className = "test-pad" + (cls ? " " + cls : "");
+    $("cpsBig").textContent = big;
+    $("cpsSmall").textContent = small;
+  }
+  function cpsFinish(){
+    cpsState = "idle";
+    clearInterval(cpsInterval); clearTimeout(cpsTimeout);
+    lastCps = cpsClicks / CPS_SECONDS;
+    if (lastCps > cpsBest) cpsBest = lastCps;
+    $("cpsScore").textContent = lastCps.toFixed(1);
+    $("cpsBest").textContent = cpsBest.toFixed(1);
+    $("cpsBar").style.width = "100%";
+    var verdict = lastCps >= 8 ? "Insane fingers! Tap to try again." :
+                  lastCps >= 6 ? "Very fast. Tap to try again." :
+                  lastCps >= 4 ? "Good speed. Tap to try again." :
+                                 "Keep tapping — speed comes with practice.";
+    cpsShow(lastCps.toFixed(1) + " CPS", cpsClicks + " clicks in " + CPS_SECONDS + " seconds. " + verdict, "done");
+    updateTestShare();
+  }
+  function cpsTap(){
+    if (cpsState !== "running"){
+      cpsState = "running";
+      cpsClicks = 0;
+      cpsStartAt = performance.now();
+      $("cpsScore").textContent = "—";
+      cpsInterval = setInterval(function(){
+        var left = Math.max(0, CPS_SECONDS * 1000 - (performance.now() - cpsStartAt));
+        $("cpsBar").style.width = (left / (CPS_SECONDS * 10)) + "%";
+        $("cpsSmall").textContent = (left / 1000).toFixed(1) + " seconds left — keep tapping!";
+      }, 50);
+      cpsTimeout = setTimeout(cpsFinish, CPS_SECONDS * 1000);
+    }
+    cpsClicks++;
+    $("cpsClicks").textContent = cpsClicks;
+    cpsShow(String(cpsClicks), "Keep tapping!", "ready");
+  }
+  $("cpsPad").addEventListener("pointerdown", function(e){ e.preventDefault(); cpsTap(); });
+  $("cpsPad").addEventListener("keydown", function(e){
+    if ((e.key === "Enter" || e.key === " ") && !e.repeat){ e.preventDefault(); cpsTap(); }
+  });
+
+  $("copyTest").addEventListener("click", function(){
+    if (!reactionScores.length && !lastCps){ toast("Play the test first, then copy your score ⚡"); return; }
+    copyText(testText(), "Score copied ✓");
+  });
+  $("resetTest").addEventListener("click", function(){
+    clearTimeout(reactionTimer); clearInterval(cpsInterval); clearTimeout(cpsTimeout);
+    reactionState = "idle"; cpsState = "idle";
+    reactionScores = []; cpsBest = 0; lastCps = 0; cpsClicks = 0;
+    $("reactionLast").textContent = "—";
+    $("reactionBest").textContent = "—";
+    $("reactionAvg").textContent = "—";
+    $("cpsClicks").textContent = "0";
+    $("cpsScore").textContent = "—";
+    $("cpsBest").textContent = "—";
+    $("cpsBar").style.width = "100%";
+    reactionShow("Tap to start", "Wait for the box to turn white, then tap as fast as you can.", "");
+    cpsShow("Tap to start", "Your first tap starts the timer. Tap as many times as you can.", "");
+    updateTestShare();
+    toast("Scores reset");
+  });
+  updateTestShare();
+
+
+  /* ---------- teleport quick-jump menu ---------- */
+  var teleportBtn = $("teleportBtn"), teleportPanel = $("teleportPanel");
+  function setTeleport(open){
+    teleportPanel.hidden = !open;
+    teleportBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  teleportBtn.addEventListener("click", function(){
+    setTeleport(teleportPanel.hidden);
+  });
+  $("teleportClose").addEventListener("click", function(){
+    setTeleport(false);
+    teleportBtn.focus();
+  });
+  teleportPanel.querySelectorAll("[data-teleport]").forEach(function(link){
+    link.addEventListener("click", function(e){
+      e.preventDefault();
+      var target = $(link.getAttribute("data-teleport"));
+      setTeleport(false);
+      if (!target) return;
+      var root = document.documentElement;
+      var prevBehavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      target.scrollIntoView({block:"start"});
+      root.style.scrollBehavior = prevBehavior;
+      try { history.replaceState(null, "", "#" + link.getAttribute("data-teleport")); } catch(err){}
+    });
+  });
+  document.addEventListener("pointerdown", function(e){
+    if (!teleportPanel.hidden && !$("teleport").contains(e.target)) setTeleport(false);
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && !teleportPanel.hidden){
+      setTeleport(false);
+      teleportBtn.focus();
+    }
+  });
+  if ("IntersectionObserver" in window){
+    var teleportLinks = {};
+    teleportPanel.querySelectorAll("[data-teleport]").forEach(function(link){
+      teleportLinks[link.getAttribute("data-teleport")] = link;
+    });
+    var sectionObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (!entry.isIntersecting) return;
+        Object.keys(teleportLinks).forEach(function(id){
+          teleportLinks[id].classList.toggle("active", id === entry.target.id);
+        });
+      });
+    }, {rootMargin:"-30% 0px -55% 0px"});
+    ["sensi","hud","names","challenge","guns","aim","test","faq","about"].forEach(function(id){
+      var el = $(id);
+      if (el) sectionObserver.observe(el);
+    });
+  }
+
+})();
+</script>
+</body>
+</html>
