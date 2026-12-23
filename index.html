@@ -10,7 +10,7 @@
 <meta name="monetag" content="98f6e9a159b3e1df4a9557b8cf5047ab">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="theme-color" content="#000000" />
+<meta name="theme-color" content="#e8f0ff" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="SensiWala" />
 <meta property="og:title" content="SensiWala — Find your perfect sensi" />
@@ -537,30 +537,264 @@
     .phone-btn,.faq-list summary,.foot-col a,select,input[type="text"],textarea{transition:none}
     .btn-primary:hover,.btn-ghost:hover,.tool-shortcuts a:hover{transform:none}
   }
+
+  /* ================= GLASS APP REDESIGN (LevelUp style) ================= */
+  :root{
+    --text:#101828; --muted:#4b5a72; --ink:#0b1220; --ink-soft:#1c2a44;
+    --glass:rgba(255,255,255,.55); --glass-strong:rgba(255,255,255,.78);
+    --glass-soft:rgba(255,255,255,.42); --glass-line:rgba(255,255,255,.85);
+    --glass-shadow:0 18px 45px rgba(30,45,110,.16), inset 0 1px 0 rgba(255,255,255,.9);
+    --accent:linear-gradient(135deg,#0ea5e9,#6366f1 55%,#a855f7);
+  }
+  body{
+    background:linear-gradient(160deg,#e3efff 0%,#f1eaff 48%,#e2fff2 100%);
+    padding-bottom:calc(112px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    min-height:100dvh;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(720px 520px at 8% -6%, rgba(56,189,248,.5), transparent 62%),
+      radial-gradient(680px 520px at 96% 2%, rgba(168,85,247,.42), transparent 62%),
+      radial-gradient(640px 560px at 50% 108%, rgba(52,211,153,.4), transparent 62%),
+      radial-gradient(420px 380px at 88% 72%, rgba(251,191,36,.28), transparent 62%);
+  }
+  .wrap{max-width:1060px}
+  main.wrap{padding-top:6px}
+
+  /* one tool per screen */
+  [data-view]{display:none !important}
+  [data-view].view-active{display:block !important; animation:viewIn .24s var(--ease)}
+  @keyframes viewIn{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+  @media (prefers-reduced-motion: reduce){ [data-view].view-active{animation:none} }
+
+  /* glass surfaces */
+  .panel,.demo,.info-card,.faq-list details,.ad-in{
+    background:var(--glass);
+    backdrop-filter:blur(18px) saturate(1.6); -webkit-backdrop-filter:blur(18px) saturate(1.6);
+    border:1px solid var(--glass-line); border-radius:26px; box-shadow:var(--glass-shadow);
+  }
+  .panel{padding:24px}
+  @media (max-width:560px){ .panel{padding:18px 16px; border-radius:22px} }
+  .extra,.name-item,.hud-tip,.gun-list,.empty{
+    background:var(--glass-soft); border:1px solid var(--glass-line); border-radius:16px;
+  }
+  select,input[type="text"],textarea,.phone-btn,.seg button,.gun-item,.copy-btn{
+    background:rgba(255,255,255,.68); border:1px solid var(--glass-line); border-radius:15px;
+  }
+  .seg button{color:var(--muted); min-height:44px; padding:9px 15px; border-radius:999px}
+  .seg button[aria-pressed="true"],.gun-item[aria-pressed="true"]{
+    background:var(--ink); color:#fff; border-color:transparent;
+    box-shadow:0 8px 20px rgba(11,18,32,.28);
+  }
+  .btn{border-radius:16px; min-height:50px}
+  .btn-primary,.btn-wa{background:var(--accent); color:#fff; border-color:transparent; box-shadow:0 12px 26px rgba(99,102,241,.35)}
+  .btn-primary:hover,.btn-wa:hover{filter:brightness(1.07); transform:translateY(-1px)}
+  .btn-ghost{background:rgba(255,255,255,.68); border-color:var(--glass-line); box-shadow:0 6px 16px rgba(30,45,110,.1)}
+  .toast.show{opacity:1}
+  .tool-num{background:var(--accent); border-radius:13px; box-shadow:0 8px 18px rgba(99,102,241,.35)}
+  .bar,.cps-bar,.aim-bar{background:rgba(255,255,255,.55); border-color:var(--glass-line)}
+  .bar i{background:var(--accent)}
+  .challenge-card{
+    background:linear-gradient(145deg, rgba(11,18,32,.92), rgba(49,46,129,.9));
+    border:1px solid rgba(255,255,255,.35); border-radius:22px;
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    box-shadow:0 18px 40px rgba(30,27,90,.35);
+  }
+  .test-pad{border:1px solid var(--glass-line); background:rgba(255,255,255,.6); border-radius:20px; min-height:158px}
+  .test-pad.waiting,.test-pad.done{background:var(--ink); color:#fff}
+  .test-pad.ready{background:#fff; box-shadow:inset 0 0 0 4px #6366f1}
+  .aim-arena{height:300px; border:1px solid rgba(255,255,255,.5); border-radius:22px}
+  @media (max-width:560px){ .aim-arena{height:272px} }
+  .hud-phone{border:1px solid rgba(255,255,255,.5); border-radius:20px}
+  .gun-list{max-height:252px}
+  .sensi-row{padding:7px 0; border-bottom-color:rgba(16,24,40,.08)}
+  dialog.phone-dialog{
+    background:var(--glass-strong); backdrop-filter:blur(22px) saturate(1.6);
+    -webkit-backdrop-filter:blur(22px) saturate(1.6);
+    border:1px solid var(--glass-line); border-radius:26px;
+  }
+  .pd-brand{background:transparent}
+  .pd-item{border-bottom-color:rgba(16,24,40,.08)}
+  .pd-item:hover{background:rgba(255,255,255,.7)}
+  .pd-popular button,.pd-close{background:rgba(255,255,255,.68); border:1px solid var(--glass-line)}
+  .toast{opacity:0; pointer-events:none; transition:transform .3s cubic-bezier(.2,.9,.3,1.2), opacity .25s ease; bottom:calc(104px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); border-radius:999px}
+
+  /* compact tool screens: less scrolling */
+  section.tool{padding:20px 0 8px}
+  .tool-head{margin-bottom:16px; gap:13px}
+  .tool-head h2{font-size:clamp(1.35rem,3.6vw,1.8rem)}
+  .tool-head p{margin-top:5px; font-size:.97rem; line-height:1.55}
+  .field{margin-bottom:16px}
+  .ad-slot{margin:18px auto 6px}
+  .ad-in{padding:12px}
+  footer{
+    margin:22px auto 8px; width:min(1060px, calc(100% - 32px));
+    background:rgba(11,18,32,.88); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.25); border-radius:28px; padding:34px 0 30px;
+  }
+
+  /* floating glass top bar (mobile) */
+  .topbar{
+    position:sticky; top:10px; z-index:60; margin:10px auto 0;
+    width:min(1060px, calc(100% - 24px)); border-radius:22px;
+    background:var(--glass-strong);
+    backdrop-filter:blur(20px) saturate(1.6); -webkit-backdrop-filter:blur(20px) saturate(1.6);
+    border:1px solid var(--glass-line); box-shadow:var(--glass-shadow);
+  }
+  .nav-in{min-height:58px; padding:0 16px}
+  .nav-pill{
+    margin-left:auto; font-weight:700; font-size:.85rem; color:#fff;
+    background:var(--accent); border-radius:999px; padding:7px 13px; white-space:nowrap;
+  }
+
+  /* home */
+  .hero{background:transparent; border-bottom:none; overflow:visible}
+  .hero-grid{padding-top:26px; padding-bottom:20px; gap:26px}
+  .hero h1{font-size:clamp(2.2rem,5.4vw,3.4rem)}
+  .hero h1 .hl{background:var(--accent); border-radius:14px}
+  .hero p.lead{font-size:1.05rem; margin:14px 0 20px}
+  .hero-stats{margin-top:24px; padding-top:16px; border-top-color:rgba(16,24,40,.1)}
+  .demo{padding:18px}
+  .pad{height:168px; border-radius:18px; background-color:rgba(255,255,255,.45); border-color:var(--glass-line)}
+  .tool-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px; padding-bottom:14px}
+  .tool-card{
+    display:flex; align-items:center; gap:13px; text-decoration:none; min-height:76px;
+    padding:14px 16px; border-radius:22px; color:var(--text);
+    background:var(--glass); border:1px solid var(--glass-line); box-shadow:var(--glass-shadow);
+    backdrop-filter:blur(16px) saturate(1.5); -webkit-backdrop-filter:blur(16px) saturate(1.5);
+    transition:transform .16s var(--ease), background .16s ease;
+  }
+  .tool-card:hover{transform:translateY(-2px); background:var(--glass-strong)}
+  .tool-card:active{transform:scale(.98)}
+  .tc-icon{
+    flex:none; width:46px; height:46px; border-radius:15px; display:flex;
+    align-items:center; justify-content:center; color:#fff; background:var(--accent);
+    box-shadow:0 8px 18px rgba(99,102,241,.32);
+  }
+  .tc-icon svg{width:24px; height:24px}
+  .tc-text{flex:1; min-width:0}
+  .tc-text b{display:block; font-family:"Chakra Petch",sans-serif; font-size:1.02rem; line-height:1.2}
+  .tc-text span{display:block; color:var(--muted); font-size:.86rem; line-height:1.35; margin-top:2px}
+  .tc-arrow{font-size:1.5rem; color:var(--muted); flex:none}
+  @media (max-width:560px){
+    .hero-grid{padding-top:18px; gap:18px}
+    .tool-grid{grid-template-columns:1fr 1fr; gap:10px}
+    .tool-card{flex-direction:column; align-items:flex-start; gap:10px; min-height:118px; padding:14px}
+    .tc-arrow{display:none}
+  }
+
+  /* bottom dock menu (LevelUp style) */
+  .dock{
+    position:fixed; top:auto; margin:0; height:auto; left:50%; transform:translateX(-50%); z-index:90;
+    bottom:calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    width:min(560px, calc(100% - 20px));
+    display:grid; grid-template-columns:repeat(5,1fr); gap:4px; padding:8px;
+    border-radius:28px; background:var(--glass-strong);
+    backdrop-filter:blur(24px) saturate(1.7); -webkit-backdrop-filter:blur(24px) saturate(1.7);
+    border:1px solid var(--glass-line);
+    box-shadow:0 22px 50px rgba(30,45,110,.28), inset 0 1px 0 #fff;
+  }
+  .dock-item{
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+    min-height:58px; padding:7px 2px; border:0; border-radius:20px; background:transparent;
+    color:var(--muted); font-weight:700; font-size:.72rem; line-height:1;
+    transition:background .16s ease, color .16s ease, transform .16s var(--ease);
+  }
+  .dock-item svg{width:23px; height:23px}
+  .dock-item:active{transform:scale(.94)}
+  .dock-item.active{background:var(--accent); color:#fff; box-shadow:0 10px 22px rgba(99,102,241,.38)}
+
+  /* menu sheet */
+  .sheet-backdrop{position:fixed; inset:0; z-index:85; background:rgba(11,18,32,.35); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px)}
+  .sheet-backdrop[hidden]{display:none}
+  .more-sheet{
+    position:fixed; left:50%; transform:translateX(-50%); z-index:95;
+    bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    width:min(560px, calc(100% - 20px)); max-height:72dvh; overflow-y:auto;
+    padding:18px; border-radius:28px; background:var(--glass-strong);
+    backdrop-filter:blur(26px) saturate(1.7); -webkit-backdrop-filter:blur(26px) saturate(1.7);
+    border:1px solid var(--glass-line); box-shadow:0 26px 60px rgba(30,45,110,.32);
+    animation:sheetIn .22s var(--ease);
+  }
+  .more-sheet[hidden]{display:none}
+  @keyframes sheetIn{from{opacity:0; transform:translate(-50%,16px)} to{opacity:1; transform:translate(-50%,0)}}
+  @media (prefers-reduced-motion: reduce){ .more-sheet{animation:none} }
+  .sheet-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:14px}
+  .sheet-head h3{font-size:1.2rem}
+  .sheet-close{width:42px; height:42px; border-radius:13px; font-size:1.25rem; background:rgba(255,255,255,.7); border:1px solid var(--glass-line)}
+  .sheet-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .sheet-item{
+    display:flex; align-items:center; gap:11px; text-align:left; min-height:64px;
+    padding:11px 13px; border-radius:18px; font-weight:700; font-size:.95rem; color:var(--text);
+    background:rgba(255,255,255,.62); border:1px solid var(--glass-line);
+  }
+  .sheet-item .tc-icon{width:40px; height:40px; border-radius:13px}
+  .sheet-item .tc-icon svg{width:21px; height:21px}
+  .sheet-item.active{background:var(--ink); color:#fff}
+
+  /* desktop sidebar menu */
+  .sidebar{display:none}
+  @media (min-width:1024px){
+    body{padding-left:244px; padding-bottom:36px}
+    .topbar{display:none}
+    .dock{display:none}
+    .more-sheet{left:auto; right:24px; transform:none; bottom:24px}
+    @keyframes sheetIn{from{opacity:0; transform:translateY(16px)} to{opacity:1; transform:none}}
+    .sidebar{
+      display:flex; flex-direction:column; position:fixed; z-index:90;
+      left:16px; top:16px; bottom:16px; width:212px; padding:20px 14px;
+      border-radius:30px; background:var(--glass);
+      backdrop-filter:blur(22px) saturate(1.6); -webkit-backdrop-filter:blur(22px) saturate(1.6);
+      border:1px solid var(--glass-line); box-shadow:var(--glass-shadow);
+      overflow-y:auto;
+    }
+    .sidebar .brand{padding:2px 8px 0; font-size:1.3rem}
+    .side-tag{margin:4px 8px 14px; color:var(--muted); font-size:.86rem; font-weight:600}
+    .side-label{margin:14px 10px 6px; font-size:.72rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+    .side-item{
+      display:flex; align-items:center; gap:11px; width:100%; text-align:left;
+      min-height:48px; padding:10px 12px; border:0; border-radius:16px;
+      background:transparent; color:var(--text); font-weight:700; font-size:.96rem;
+      transition:background .15s ease, color .15s ease;
+    }
+    .side-item svg{width:21px; height:21px; flex:none}
+    .side-item:hover{background:rgba(255,255,255,.7)}
+    .side-item.active{background:var(--accent); color:#fff; box-shadow:0 10px 22px rgba(99,102,241,.35)}
+    .side-foot{margin:auto 10px 2px; padding-top:16px; color:var(--muted); font-size:.84rem; font-weight:600; line-height:1.5}
+    main.wrap,.hero .wrap{max-width:1060px}
+    section.tool{padding-top:26px}
+  }
 </style>
 </head>
 <body>
 
-<nav>
+<aside class="sidebar" aria-label="SensiWala menu">
+  <a class="brand" href="#top" aria-label="SensiWala home">
+    <svg class="cross" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" style="stroke:var(--ink)" stroke-width="3"/><path d="M20 2v10M20 28v10M2 20h10M28 20h10" style="stroke:var(--ink)" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="20" r="2.6" style="fill:var(--ink)"/></svg>
+    Sensi<em>Wala</em>
+  </a>
+  <p class="side-tag">Find your perfect sensi</p>
+  <p class="side-label">Main</p>
+  <button type="button" class="side-item" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span>Home</span></button>
+  <p class="side-label">Tools</p>
+  <button type="button" class="side-item" data-go="sensi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg><span>Sensitivity</span></button><button type="button" class="side-item" data-go="hud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8" cy="15" r="2.4"/><circle cx="17" cy="10" r="1.8"/><circle cx="17" cy="15.5" r="1.4"/></svg><span>HUD Layout</span></button><button type="button" class="side-item" data-go="names"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20 12 4l7 16"/><path d="M8 14h8"/></svg><span>Stylish Names</span></button><button type="button" class="side-item" data-go="challenge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4"/></svg><span>Challenge</span></button><button type="button" class="side-item" data-go="guns"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Gun Sensitivity</span></button><button type="button" class="side-item" data-go="aim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg><span>Aim Trainer</span></button><button type="button" class="side-item" data-go="test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg><span>Reaction / CPS</span></button>
+  <p class="side-label">More</p>
+  <button type="button" class="side-item" data-go="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.6 2.6 0 1 1 12 12.5V14"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg><span>FAQ &amp; About</span></button>
+  <p class="side-foot">7 free tools<br/>No downloads, no sign-up</p>
+</aside>
+
+<nav class="topbar">
   <div class="wrap nav-in">
     <a class="brand" href="#top" aria-label="SensiWala home">
       <svg class="cross" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" style="stroke:var(--ink)" stroke-width="3"/><path d="M20 2v10M20 28v10M2 20h10M28 20h10" style="stroke:var(--ink)" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="20" r="2.6" style="fill:var(--ink)"/></svg>
       Sensi<em>Wala</em>
     </a>
-    <div class="nav-links">
-      <a href="#sensi">Sensi</a>
-      <a href="#hud" class="nav-extra">HUD</a>
-      <a href="#names" class="nav-extra">Names</a>
-      <a href="#challenge" class="nav-extra">Challenges</a>
-      <a href="#guns">Guns</a>
-      <a href="#aim">Aim</a>
-      <a href="#test" class="nav-extra">Test</a>
-      <a href="#faq">FAQ</a>
-    </div>
+    <span class="nav-pill">7 free tools</span>
   </div>
 </nav>
 
-<header class="hero" id="top">
+<header class="hero" id="top" data-view="home">
   <div class="wrap hero-grid">
     <div>
       <h1>Find your<br/>perfect <span class="hl">sensi.</span></h1>
@@ -595,20 +829,11 @@
     </div>
   </div>
   <div class="wrap">
-    <div class="tool-shortcuts" aria-label="Jump to a tool">
-      <span class="ts-label">Jump to a tool</span>
-      <a href="#sensi"><span class="t-num">01</span>Sensitivity</a>
-      <a href="#hud"><span class="t-num">02</span>HUD Layout</a>
-      <a href="#names"><span class="t-num">03</span>Names</a>
-      <a href="#challenge"><span class="t-num">04</span>Challenge</a>
-      <a href="#guns"><span class="t-num">05</span>Gun Sensitivity</a>
-      <a href="#aim"><span class="t-num">06</span>Aim Trainer</a>
-      <a href="#test"><span class="t-num">07</span>Reaction / CPS</a>
-    </div>
+    <div class="tool-grid" aria-label="All tools"><a class="tool-card" href="#sensi"><span class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></span><span class="tc-text"><b>Sensitivity</b><span>Headshot settings for your phone</span></span><span class="tc-arrow" aria-hidden="true">›</span></a><a class="tool-card" href="#hud"><span class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8" cy="15" r="2.4"/><circle cx="17" cy="10" r="1.8"/><circle cx="17" cy="15.5" r="1.4"/></svg></span><span class="tc-text"><b>HUD Layout</b><span>Pro button placement & sizes</span></span><span class="tc-arrow" aria-hidden="true">›</span></a><a class="tool-card" href="#names"><span class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20 12 4l7 16"/><path d="M8 14h8"/></svg></span><span class="tc-text"><b>Stylish Names</b><span>Copy-ready gaming names</span></span><span class="tc-arrow" aria-hidden="true">›</span></a><a class="tool-card" href="#challenge"><span class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4"/></svg></span><span class="tc-text"><b>Challenge</b><span>A random challenge for your squad</span></span><span class="tc-arrow" aria-hidden="true">›</span></a><a class="tool-card" href="#guns"><span class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span><span class="tc-text"><b>Gun Sensitivity</b><span>Settings tuned per weapon</span></span><span class="tc-arrow" aria-hidden="true">›</span></a><a class="tool-card" href="#aim"><span class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></span><span class="tc-text"><b>Aim Trainer</b><span>30-second target practice</span></span><span class="tc-arrow" aria-hidden="true">›</span></a><a class="tool-card" href="#test"><span class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg></span><span class="tc-text"><b>Reaction / CPS</b><span>Test your finger speed</span></span><span class="tc-arrow" aria-hidden="true">›</span></a></div>
   </div>
 </header>
 
-<div class="ad-slot" aria-hidden="true">
+<div class="ad-slot" data-view="home" aria-hidden="true">
   <div class="ad-in">
     <div class="ad-tag">AD SPACE</div>
     <p>Advertisement</p>
@@ -618,7 +843,7 @@
 <main class="wrap">
 
   <!-- ============ 1. SENSITIVITY FINDER ============ -->
-  <section class="tool" id="sensi">
+  <section class="tool" id="sensi" data-view="sensi">
     <div class="tool-head">
       <div class="tool-num">01</div>
       <div>
@@ -674,7 +899,7 @@
 
 
   <!-- ============ 2. HUD LAYOUT TOOL ============ -->
-  <section class="tool" id="hud">
+  <section class="tool" id="hud" data-view="hud">
     <div class="tool-head">
       <div class="tool-num">02</div>
       <div>
@@ -712,7 +937,7 @@
   </section>
 
   <!-- ============ 3. NAME GENERATOR ============ -->
-  <section class="tool" id="names">
+  <section class="tool" id="names" data-view="names">
     <div class="tool-head">
       <div class="tool-num">03</div>
       <div>
@@ -745,7 +970,7 @@
     </div>
   </section>
 
-  <div class="ad-slot" style="padding:0" aria-hidden="true">
+  <div class="ad-slot" data-view="names" style="padding:0" aria-hidden="true">
     <div class="ad-in">
       <div class="ad-tag">AD SPACE</div>
       <p>Advertisement</p>
@@ -754,7 +979,7 @@
 
 
   <!-- ============ 4. CHALLENGE GENERATOR ============ -->
-  <section class="tool" id="challenge">
+  <section class="tool" id="challenge" data-view="challenge">
     <div class="tool-head">
       <div class="tool-num">04</div>
       <div>
@@ -797,7 +1022,7 @@
 
 
   <!-- ============ 5. GUN-WISE SENSITIVITY ============ -->
-  <section class="tool" id="guns">
+  <section class="tool" id="guns" data-view="guns">
     <div class="tool-head">
       <div class="tool-num">05</div>
       <div>
@@ -856,7 +1081,7 @@
   </section>
 
   <!-- ============ 6. AIM TRAINER ============ -->
-  <section class="tool" id="aim">
+  <section class="tool" id="aim" data-view="aim">
     <div class="tool-head">
       <div class="tool-num">06</div>
       <div>
@@ -900,7 +1125,7 @@
   </section>
 
   <!-- ============ 7. REACTION & CPS TEST ============ -->
-  <section class="tool" id="test">
+  <section class="tool" id="test" data-view="test">
     <div class="tool-head">
       <div class="tool-num">07</div>
       <div>
@@ -946,7 +1171,7 @@
   </section>
 
   <!-- ============ FAQ ============ -->
-  <section class="tool" id="faq">
+  <section class="tool" id="faq" data-view="more">
     <div class="tool-head">
       <div class="tool-num">?</div>
       <div>
@@ -999,7 +1224,7 @@
   </section>
 
   <!-- ============ ABOUT / PRIVACY / CONTACT ============ -->
-  <section class="tool" id="about">
+  <section class="tool" id="about" data-view="more">
     <div class="tool-head">
       <div class="tool-num">i</div>
       <div>
@@ -1031,7 +1256,7 @@
 
 </main>
 
-<footer>
+<footer data-view="more">
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
@@ -1068,30 +1293,22 @@
   </div>
 </footer>
 
-<div class="teleport" id="teleport">
-  <div class="teleport-panel" id="teleportPanel" hidden role="menu" aria-label="Teleport to a tool">
-    <div class="teleport-head">
-      <h3>Teleport to…</h3>
-      <button class="teleport-close" id="teleportClose" type="button" aria-label="Close teleport menu">×</button>
-    </div>
-    <div class="teleport-grid">
-      <a href="#sensi" data-teleport="sensi"><span class="t-num">01</span>Sensitivity</a>
-      <a href="#hud" data-teleport="hud"><span class="t-num">02</span>HUD Layout</a>
-      <a href="#names" data-teleport="names"><span class="t-num">03</span>Names</a>
-      <a href="#challenge" data-teleport="challenge"><span class="t-num">04</span>Challenge</a>
-      <a href="#guns" data-teleport="guns"><span class="t-num">05</span>Gun Sensitivity</a>
-      <a href="#aim" data-teleport="aim"><span class="t-num">06</span>Aim Trainer</a>
-      <a href="#test" data-teleport="test"><span class="t-num">07</span>Reaction / CPS</a>
-      <a href="#faq" data-teleport="faq"><span class="t-num">?</span>FAQ</a>
-      <a href="#about" data-teleport="about"><span class="t-num">i</span>About</a>
-      <a href="#top" data-teleport="top"><span class="t-num">↑</span>Back to top</a>
-    </div>
+
+<div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+<div class="more-sheet" id="moreSheet" hidden role="dialog" aria-label="All tools menu">
+  <div class="sheet-head"><h3>All tools</h3>
+    <button class="sheet-close" id="sheetClose" type="button" aria-label="Close menu">×</button></div>
+  <div class="sheet-grid"><button type="button" class="sheet-item" data-go="sensi"><span class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg></span><span>Sensitivity</span></button><button type="button" class="sheet-item" data-go="hud"><span class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8" cy="15" r="2.4"/><circle cx="17" cy="10" r="1.8"/><circle cx="17" cy="15.5" r="1.4"/></svg></span><span>HUD Layout</span></button><button type="button" class="sheet-item" data-go="names"><span class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20 12 4l7 16"/><path d="M8 14h8"/></svg></span><span>Stylish Names</span></button><button type="button" class="sheet-item" data-go="challenge"><span class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4"/></svg></span><span>Challenge</span></button><button type="button" class="sheet-item" data-go="guns"><span class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span><span>Gun Sensitivity</span></button><button type="button" class="sheet-item" data-go="aim"><span class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></span><span>Aim Trainer</span></button><button type="button" class="sheet-item" data-go="test"><span class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg></span><span>Reaction / CPS</span></button>
+    <button type="button" class="sheet-item" data-go="more"><span class="tc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.6 2.6 0 1 1 12 12.5V14"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/></svg></span><span>FAQ &amp; About</span></button>
   </div>
-  <button class="teleport-btn" id="teleportBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="teleportPanel">
-    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="11" fill="none" stroke="#ffffff" stroke-width="3"/><path d="M20 2v10M20 28v10M2 20h10M28 20h10" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="20" r="2.6" fill="#ffffff"/></svg>
-    Teleport
-  </button>
 </div>
+<nav class="dock" aria-label="Main menu">
+  <button type="button" class="dock-item" data-go="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span>Home</span></button>
+  <button type="button" class="dock-item" data-go="sensi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></svg><span>Sensi</span></button>
+  <button type="button" class="dock-item" data-go="guns"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span>Guns</span></button>
+  <button type="button" class="dock-item" data-go="names"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20 12 4l7 16"/><path d="M8 14h8"/></svg><span>Names</span></button>
+  <button type="button" class="dock-item" id="dockMore" aria-haspopup="true" aria-expanded="false" aria-controls="moreSheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2.5"/><rect x="13" y="4" width="7" height="7" rx="2.5"/><rect x="4" y="13" width="7" height="7" rx="2.5"/><rect x="13" y="13" width="7" height="7" rx="2.5"/></svg><span>Menu</span></button>
+</nav>
 
 <dialog class="phone-dialog" id="phoneDialog" aria-labelledby="phoneDialogTitle">
   <div class="pd-head">
@@ -1183,7 +1400,7 @@
   var target = {x:120,y:90}, pos = {x:120,y:90}, raf = null;
   function place(){
     var r = pad.getBoundingClientRect();
-    if (!target.init){ target.x = pos.x = r.width/2; target.y = pos.y = r.height/2; target.init = true; }
+    if (r.width && (!target.init || (pos.x === 0 && pos.y === 0))){ target.x = pos.x = r.width/2; target.y = pos.y = r.height/2; target.init = true; }
     cross.style.transform = "translate(" + pos.x + "px," + pos.y + "px)";
   }
   function animate(){
@@ -2343,60 +2560,60 @@
   updateTestShare();
 
 
-  /* ---------- teleport quick-jump menu ---------- */
-  var teleportBtn = $("teleportBtn"), teleportPanel = $("teleportPanel");
-  function setTeleport(open){
-    teleportPanel.hidden = !open;
-    teleportBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  /* ---------- app views: one tool per screen, bottom-menu switching ---------- */
+  var VIEW_OF = {top:"home", home:"home", sensi:"sensi", hud:"hud", names:"names",
+    challenge:"challenge", guns:"guns", aim:"aim", test:"test",
+    faq:"more", about:"more", privacy:"more", contact:"more"};
+  var DOCK_VIEWS = {home:1, sensi:1, guns:1, names:1};
+  var currentView = null;
+  var moreSheet = $("moreSheet"), sheetBackdrop = $("sheetBackdrop"), dockMore = $("dockMore");
+  function setSheet(open){
+    moreSheet.hidden = !open;
+    sheetBackdrop.hidden = !open;
+    dockMore.setAttribute("aria-expanded", open ? "true" : "false");
   }
-  teleportBtn.addEventListener("click", function(){
-    setTeleport(teleportPanel.hidden);
-  });
-  $("teleportClose").addEventListener("click", function(){
-    setTeleport(false);
-    teleportBtn.focus();
-  });
-  teleportPanel.querySelectorAll("[data-teleport]").forEach(function(link){
-    link.addEventListener("click", function(e){
-      e.preventDefault();
-      var target = $(link.getAttribute("data-teleport"));
-      setTeleport(false);
-      if (!target) return;
-      var root = document.documentElement;
-      var prevBehavior = root.style.scrollBehavior;
-      root.style.scrollBehavior = "auto";
-      target.scrollIntoView({block:"start"});
-      root.style.scrollBehavior = prevBehavior;
-      try { history.replaceState(null, "", "#" + link.getAttribute("data-teleport")); } catch(err){}
+  function showView(view, targetId){
+    var changed = view !== currentView;
+    currentView = view;
+    document.querySelectorAll("[data-view]").forEach(function(el){
+      el.classList.toggle("view-active", el.getAttribute("data-view") === view);
     });
-  });
-  document.addEventListener("pointerdown", function(e){
-    if (!teleportPanel.hidden && !$("teleport").contains(e.target)) setTeleport(false);
-  });
-  document.addEventListener("keydown", function(e){
-    if (e.key === "Escape" && !teleportPanel.hidden){
-      setTeleport(false);
-      teleportBtn.focus();
+    document.querySelectorAll("[data-go]").forEach(function(btn){
+      var on = btn.getAttribute("data-go") === view;
+      btn.classList.toggle("active", on);
+      if (on) btn.setAttribute("aria-current", "page"); else btn.removeAttribute("aria-current");
+    });
+    dockMore.classList.toggle("active", !DOCK_VIEWS[view]);
+    setSheet(false);
+    if (changed){
+      window.scrollTo(0, 0);
+      window.dispatchEvent(new Event("resize"));
+      if (targetId && (targetId === "privacy" || targetId === "contact")){
+        var t = $(targetId);
+        if (t) setTimeout(function(){ t.scrollIntoView({block:"start"}); }, 30);
+      }
     }
-  });
-  if ("IntersectionObserver" in window){
-    var teleportLinks = {};
-    teleportPanel.querySelectorAll("[data-teleport]").forEach(function(link){
-      teleportLinks[link.getAttribute("data-teleport")] = link;
-    });
-    var sectionObserver = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if (!entry.isIntersecting) return;
-        Object.keys(teleportLinks).forEach(function(id){
-          teleportLinks[id].classList.toggle("active", id === entry.target.id);
-        });
-      });
-    }, {rootMargin:"-30% 0px -55% 0px"});
-    ["sensi","hud","names","challenge","guns","aim","test","faq","about"].forEach(function(id){
-      var el = $(id);
-      if (el) sectionObserver.observe(el);
-    });
   }
+  function routeFromHash(){
+    var id = (location.hash || "").replace("#", "");
+    showView(VIEW_OF[id] || "home", id);
+  }
+  document.querySelectorAll("[data-go]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var go = btn.getAttribute("data-go");
+      var hash = go === "home" ? "top" : (go === "more" ? "faq" : go);
+      if (location.hash === "#" + hash) showView(go, hash);
+      else location.hash = hash;
+    });
+  });
+  dockMore.addEventListener("click", function(){ setSheet(moreSheet.hidden); });
+  $("sheetClose").addEventListener("click", function(){ setSheet(false); dockMore.focus(); });
+  sheetBackdrop.addEventListener("click", function(){ setSheet(false); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && !moreSheet.hidden){ setSheet(false); dockMore.focus(); }
+  });
+  window.addEventListener("hashchange", routeFromHash);
+  routeFromHash();
 
 })();
 </script>
