@@ -1,10 +1,62 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script src="https://quge5.com/88/tag.min.js" data-zone="326742" async data-cfasync="false"></script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2847613580565853" crossorigin="anonymous"></script>
-<script data-cfasync="false" src="https://afders.org/1/7bfc23be900c2b50614f09a46b17ac9e"></script>
-<script data-cfasync="false" src="https://bicea.org/14/c9d67ef0c19b60008704c15a561b9b75"></script>
+<script>
+  /* Dev no-ads mode: open the site once with ?dev=zain786 (or #dev=zain786)
+     on the developer's phone. That device then never loads any ad script,
+     while every normal visitor still gets ads as before. */
+  (function () {
+    var isDev = false;
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var hash = window.location.hash || "";
+      var hashIsDev = hash === "#dev=zain786" || hash.indexOf("#dev=zain786&") === 0;
+      if (params.get("dev") === "zain786" || hashIsDev) {
+        isDev = true;
+        try { window.localStorage.setItem("sensiwala_dev", "1"); } catch (e) {}
+        /* Clean the secret code out of the address bar, keep any tool hash. */
+        params.delete("dev");
+        var qs = params.toString();
+        var cleanHash = hashIsDev ? "" : hash;
+        try {
+          window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + cleanHash);
+        } catch (e) {}
+      }
+      if (!isDev) {
+        try { isDev = window.localStorage.getItem("sensiwala_dev") === "1"; } catch (e) {}
+      }
+    } catch (e) {}
+    window.__sensiwalaDev = isDev;
+    if (isDev) {
+      document.documentElement.classList.add("dev-no-ads");
+      document.addEventListener("DOMContentLoaded", function () {
+        var badge = document.createElement("div");
+        badge.className = "dev-badge";
+        badge.setAttribute("role", "status");
+        badge.textContent = "Dev Mode: Ads Off";
+        document.body.appendChild(badge);
+      });
+      return; /* Dev device: no ad scripts are requested at all. */
+    }
+    var adScripts = [
+      { src: "https://quge5.com/88/tag.min.js", async: true,
+        attrs: { "data-zone": "326742", "data-cfasync": "false" } },
+      { src: "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2847613580565853",
+        async: true, attrs: { crossorigin: "anonymous" } },
+      { src: "https://afders.org/1/7bfc23be900c2b50614f09a46b17ac9e", async: false,
+        attrs: { "data-cfasync": "false" } },
+      { src: "https://bicea.org/14/c9d67ef0c19b60008704c15a561b9b75", async: false,
+        attrs: { "data-cfasync": "false" } }
+    ];
+    adScripts.forEach(function (cfg) {
+      var s = document.createElement("script");
+      s.src = cfg.src;
+      s.async = cfg.async;
+      Object.keys(cfg.attrs).forEach(function (name) { s.setAttribute(name, cfg.attrs[name]); });
+      document.head.appendChild(s);
+    });
+  })();
+</script>
 <meta charset="utf-8" />
 <meta name="google-site-verification" content="hth9CLEcWsmR0cc1ZULzbBVfTwi_nY8taqyRI_I2ru8" />
 <meta name="monetag" content="98f6e9a159b3e1df4a9557b8cf5047ab">
@@ -764,6 +816,22 @@
     .side-foot{margin:auto 10px 2px; padding-top:16px; color:var(--muted); font-size:.84rem; font-weight:600; line-height:1.5}
     main.wrap,.hero .wrap{max-width:1060px}
     section.tool{padding-top:26px}
+  }
+
+  /* dev no-ads mode */
+  .dev-no-ads .ad-slot{display:none !important}
+  .dev-badge{
+    position:fixed; left:12px; z-index:96; pointer-events:none;
+    bottom:calc(96px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    padding:7px 13px; border-radius:999px;
+    background:rgba(11,18,32,.88); color:#fff;
+    border:1px solid rgba(255,255,255,.35);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    box-shadow:0 10px 24px rgba(11,18,32,.3);
+    font-family:"Chakra Petch",sans-serif; font-weight:700; font-size:.78rem; letter-spacing:.02em;
+  }
+  @media (min-width:1024px){
+    .dev-badge{left:260px; bottom:18px}
   }
 </style>
 </head>
